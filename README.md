@@ -1,8 +1,11 @@
-# NZ Home Decision
+# Home Decision
 
-[**Try it free in your browser**](https://nz-home-decision.zhengfucheng0506.chatgpt.site/)
+**What should you check before making an offer on an Auckland home?** Enter a price, set a budget and mark the checks you have already done. The checklist updates the next question to ask the agent.
 
-An Auckland home buyer can check a proposed offer against a budget, track outstanding checks and get a question to ask next. No sign-in or API key is needed to try it.
+**[Try an offer without signing in](https://nz-home-decision.zhengfucheng0506.chatgpt.site/)** · [Release recovery](#release-recovery) · [Read the guest tests](tests/guest.test.mjs)
+
+**My role** · [Fucheng Zheng](https://github.com/fredddnz) · Independent project  
+I directed and reviewed the AI-assisted build. I wanted buyers to try a decision before creating an account. The guest checklist runs in JavaScript, and the sign-in handoff carries only the address and offer.
 
 [![Free home buyer checklist with the six-member team and an interactive example offer](docs/live-demo.jpg)](https://nz-home-decision.zhengfucheng0506.chatgpt.site/)
 
@@ -16,11 +19,22 @@ You can also adjust the fictional example on the home page or expand **Your home
 
 <img src="docs/guest.webp" width="280" alt="Guest checklist showing an offer one dollar above the buyer’s budget">
 
+## Release recovery
+
+An address lookup worked in Node.js but failed after deployment. The hosted release was rolled back. I reviewed the failure and the change to how the app handles redirects.
+
+- **Cause.** Cloudflare Workers did not support the redirect setting used in the local build. The fix handled redirects explicitly and rejected responses outside the 2xx range.
+- **Verification.** The regression ran in the Workers runtime. In separate hosted checks, a saved assessment reopened from Cloudflare D1 and an outdated edit returned HTTP 409, protecting the newer version.
+
+Those checks covered the hosted backend. This repository contains the public frontend. You can inspect how it [recovers from a failed account request](tests/account-recovery.test.mjs) and [discards expired drafts](tests/guest.test.mjs).
+
 ## Privacy and scope
 
 The guest checklist uses only your entries and simple rules. It does not check public property records, run an AI model, value a home or provide professional advice. A reload clears the form. If you choose to sign in from the checklist, the tab can restore your address and offer for ten minutes. Review those fields before saving. Budget and checkbox choices stay out of the handoff.
 
 The hosted workspace supports two saved homes, shared buyer needs, scenarios, document extracts and follow-ups. AI document reading is optional and subject to configuration and usage limits. A personal API key may incur provider charges. The coastal image is an AI-generated illustration of a fictional home.
+
+<a name="preview-source"></a>
 
 ## Run the public frontend
 
