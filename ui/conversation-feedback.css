@@ -1,0 +1,30 @@
+/* Editing receives one small acknowledgement; the selected helper stays distinct. */
+body.idg-theme #idg-team .idg-role[data-attentive='true'] {background:#FFFFFF65;border-color:transparent;}
+body.idg-theme #idg-team .idg-role[aria-pressed='true'] {background:#FFFFFFE0;border-color:#6C80BC;box-shadow:0 0 0 1px #6C80BC33;}
+body.idg-theme #idg-team .idg-role[aria-pressed='true'] .idg-role-name {color:#354F95;}
+body.idg-theme .conversation-live {max-width:57%;min-width:0;line-height:1.3;}
+body.idg-theme .conversation-live i {flex:none;}
+body.idg-theme .conversation-live > span {overflow:hidden;text-overflow:ellipsis;}
+body.idg-theme .conversation-live[data-state='ready'] {color:#476653;}
+body.idg-theme .conversation-live[data-state='ready'] i {background:#698D72;}
+body.idg-theme .conversation-live:is([data-state='sending'],[data-state='working'],[data-state='research']) {color:#4D63A0;}
+body.idg-theme .conversation-live[data-state='error'] {color:#9C4B43;}
+body.idg-theme .conversation-live[data-state='error'] i {background:#AF675D;}
+body.idg-theme .idg-office-role[data-role='market'] {--idg-attention-delay:0ms;--idg-attention-tilt:-2deg;}
+body.idg-theme .idg-office-role[data-role='finance'] {--idg-attention-delay:180ms;--idg-attention-tilt:3deg;}
+body.idg-theme .idg-office-role[data-role='property'] {--idg-attention-delay:70ms;--idg-attention-tilt:-1deg;}
+body.idg-theme .idg-office-role[data-role='location'] {--idg-attention-delay:130ms;--idg-attention-tilt:1deg;}
+body.idg-theme .idg-office-role[data-role='preference'] {--idg-attention-delay:35ms;--idg-attention-tilt:-2deg;}
+body.idg-theme .idg-office-role[data-role='verification'] {--idg-attention-delay:220ms;--idg-attention-tilt:1deg;}
+@media(prefers-reduced-motion:no-preference) {
+  body.idg-theme:not([data-motion='reduced']):not([data-visibility='hidden']):not([data-team-quiet='true']) .idg-office-role[data-customer-attention='true'] .idg-avatar-wrap {
+    animation:idg-customer-attention 620ms ease-out var(--idg-attention-delay,0ms) 1 both;
+    transform-origin:center 75%;
+  }
+}
+@keyframes idg-customer-attention {
+  0% {transform:translateY(2px) rotate(var(--idg-attention-tilt,0deg));}
+  35% {transform:translateY(-3px) rotate(0deg);}
+  65% {transform:translateY(1px);}
+  100% {transform:none;}
+}

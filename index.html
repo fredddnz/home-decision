@@ -1,77 +1,333 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' https://home-decision-api.home-decision-mvp.workers.dev; worker-src 'self' blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafaf8">
-  <title>Home Decision</title>
-  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b30">
+  <title>Home Decision — Auckland home buyer checklist</title>
+  <link rel="preload" as="image" href="./ui/hauraki.webp">
+  <meta name="description" content="A clearer next step before you buy. Keep an Auckland home, your proposed offer, documents and follow-ups together.">
+  <link rel="icon" type="image/svg+xml" href="./ui/home-decision-mark.svg">
   <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.js?v=0.17.0"></script>
+  <link rel="stylesheet" href="./ui/indigo.tokens.css">
+  <link rel="stylesheet" href="./ui/workroom-layout.css">
+  <link rel="stylesheet" href="./ui/role-avatar.css">
+  <link rel="stylesheet" href="./ui/finish.css">
+  <link rel="stylesheet" href="./ui/office-layout.css">
+  <link rel="stylesheet" href="./ui/office-rig.css">
+  <link rel="stylesheet" href="./ui/office-motion.css">
+  <link rel="stylesheet" href="./ui/appearance.css">
+  <link rel="stylesheet" href="./ui/avatar-cloud.css">
+  <link rel="stylesheet" href="./ui/office-life.css">
+  <link rel="stylesheet" href="./ui/decision-workspace.css">
+  <link rel="stylesheet" href="./ui/conversation-feedback.css">
+  <link rel="stylesheet" href="./ui/dialog-host.css">
+  <link rel="stylesheet" href="./ui/report-layout.css">
+  <link rel="stylesheet" href="./ui/brand.css">
+  <link rel="stylesheet" href="./ui/colleague-chat.css">
+  <link rel="stylesheet" href="./ui/team-focus.css">
+  <link rel="stylesheet" href="./ui/focus-chat.css">
+  <link rel="stylesheet" href="./ui/property-workspace.css">
+  <link rel="stylesheet" href="./ui/consumer.css">
+  <link rel="stylesheet" href="./ui/coast.css">
+
+  <script src="./bootstrap.js" defer></script>
 </head>
-<body>
+<body class="idg-theme focus-ui consumer-ui" data-motion="full" data-visibility="visible">
   <header class="site-header">
-    <button class="wordmark" id="go-home" aria-label="Home Decision — start a project">Home Decision</button>
-    <button class="demo-pill" id="open-about">Demo</button>
+    <button class="wordmark" id="go-home" aria-label="Home Decision — start a project" disabled><img class="brand-mark" src="./ui/home-decision-mark.svg" width="34" height="34" alt="" aria-hidden="true"><span class="brand-name">Home Decision</span></button>
+    <div class="consumer-header-actions"><button id="entry-homes" class="text-button" type="button">Your homes</button><button class="demo-pill" id="open-about" aria-label="Settings and help" title="Settings and help" disabled>Settings</button></div>
   </header>
+  <details id="consumer-team" class="consumer-home-team">
+    <summary aria-label="Your home team, six perspectives"><span class="consumer-team-label">Your home team</span><span class="consumer-team-portraits" aria-hidden="true"><span class="focus-portrait" data-portrait-role="market">S</span><span class="focus-portrait" data-portrait-role="finance">P</span><span class="focus-portrait" data-portrait-role="property">O</span><span class="focus-portrait" data-portrait-role="location">A</span><span class="focus-portrait" data-portrait-role="preference">M</span><span class="focus-portrait" data-portrait-role="verification">V</span></span><span class="consumer-team-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></summary>
+    <aside class="idg-welcome-stage" aria-labelledby="idg-welcome-heading">
+      <h2 id="idg-welcome-heading">Meet your home team</h2>
+      <p>Six perspectives on your next home. Tap a colleague to say hello.</p>
+      <div id="idg-welcome-team" class="idg-welcome-team idg-entry-stage"></div>
+      <p class="idg-help">Tap three times for a new look · Greetings are scripted.</p>
+      <section class="welcome-team-conversation" aria-labelledby="welcome-chat-heading"><h3 id="welcome-chat-heading">Talk with your team</h3><div id="welcome-team-messages" role="log" aria-live="polite" aria-relevant="additions"><p class="welcome-chat-hint">Choose a colleague above to say hello.</p></div></section>
+    </aside>
+  </details>
   <main>
+    <aside id="startup-notice" class="startup-notice" role="status"><p id="startup-message">Opening your workspace…</p><a href="">Reload this page</a></aside>
     <section id="entry" class="entry-page">
+      <div class="coast-photo" aria-hidden="true"></div>
       <div class="entry-content">
-        <p class="eyebrow">AUCKLAND HOME BUYERS</p>
-        <h1>Start with the<br>property.</h1>
-        <p class="entry-subtitle">An address and a price. Your decision starts here.</p>
-        <form id="entry-form" novalidate>
-          <div class="field address-field"><label for="property-address">Property address</label><input id="property-address" name="address" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="address-options" aria-describedby="address-status" autocomplete="off" spellcheck="false" maxlength="300" required value="Example address, Auckland"><div id="address-popover" class="address-popover" hidden><p id="address-status" class="address-status" role="status"></p><ul id="address-options" role="listbox" aria-label="Official Auckland addresses"></ul></div></div>
-          <div class="field"><label for="expected-price">Expected purchase price</label><div class="currency-field"><span aria-hidden="true">NZ$</span><input id="expected-price" name="price" inputmode="decimal" required value="920,000" aria-describedby="entry-error"></div></div>
+        <p class="eyebrow"><span aria-hidden="true"></span>Auckland, New Zealand</p>
+        <h1>Before you<br><em>make an offer.</em></h1>
+        <p class="entry-subtitle">Compare homes, check your offer and see what to ask the agent next.</p>
+        <p id="account-error" class="form-error" role="alert" hidden></p><button id="account-retry" class="text-button" type="button">Refresh account</button>
+        <p id="entry-capacity" class="workspace-notice" hidden></p>
+        <form id="entry-form" method="post" novalidate><fieldset id="entry-fields" disabled>
+          <div class="field address-field"><label for="property-address">Property address</label><input id="property-address" name="address" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="address-options" aria-describedby="address-hint address-status" autocomplete="off" spellcheck="false" maxlength="300" required placeholder="e.g. 12 Example Street, Auckland"><p id="address-hint" class="input-hint">Choose an address suggestion, or enter the full address.</p><div id="address-popover" class="address-popover" hidden><p id="address-status" class="address-status" role="status"></p><ul id="address-options" role="listbox" aria-label="Auckland address suggestions"></ul></div></div>
+          <div class="field"><label for="expected-price">Price you’re considering</label><div class="currency-field"><span aria-hidden="true">NZ$</span><input id="expected-price" name="price" inputmode="numeric" pattern="[0-9]*" required value="" placeholder="e.g. 1850000" aria-describedby="price-hint entry-error"></div><p id="price-hint" class="input-hint">Whole NZ dollars. Your maximum budget stays separate.</p></div>
           <p id="entry-error" class="form-error" role="alert" hidden></p>
-          <button class="primary entry-cta" id="entry-submit" type="submit">View decision <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
-        </form>
-        <p class="demo-note">Demo property and price.</p>
+          <button class="primary entry-cta" id="entry-submit" type="submit" disabled><span id="entry-submit-label">Check this home</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+        </fieldset></form>
+        <div class="entry-account"><p id="entry-account-status">Checking your account…</p><button class="primary" id="guest-start" type="button" aria-haspopup="dialog">Start free <span aria-hidden="true">↗</span></button><a id="entry-signin" hidden class="account-link" href="/signin-with-chatgpt?return_to=/">Sign in with ChatGPT <span aria-hidden="true">↗</span></a><button class="example-link" data-try-offer type="button" aria-haspopup="dialog">Try an example <span aria-hidden="true">→</span></button></div>
+        <p class="guest-status">No sign-in or API key needed.</p><p class="demo-note" id="entry-test-notice">Free checklist · AI document reading is optional.</p>
       </div>
+      <aside class="offer-glass" aria-label="Interactive fictional example">
+          <div class="offer-panel">
+            <label for="sample-price">Example offer <span>NZ$2m budget</span></label>
+            <output for="sample-price">NZ$1,850,000</output>
+            <input type="range" id="sample-price" min="1600000" max="2200000" step="5000" value="1850000" aria-label="Example offer in New Zealand dollars">
+            <div class="offer-gap">NZ$150,000 below budget</div>
+          </div>
+          <button data-try-offer type="button" aria-haspopup="dialog">Explore checklist <span aria-hidden="true">↗</span></button>
+      </aside>
     </section>
-    <section id="decision-page" class="decision-page" hidden>
-      <div class="property-context"><div class="property-identity"><p id="current-address"></p><button id="listing-status" class="listing-status" aria-label="Inspect listing availability" hidden></button></div><button class="price-context" id="open-price" aria-label="Change expected purchase price"><span>Expected price</span><strong id="current-price"></strong></button></div>
-      <div class="metric-grid">
-        <section class="metric-panel support-panel" aria-labelledby="support-heading">
-          <div class="metric-heading"><h1 id="support-heading">Purchase support</h1><button id="support-status" class="status-pill" aria-label="Explain purchase support status" aria-live="polite">Provisional</button></div>
-          <div class="metric-value" id="support-value" aria-live="polite" aria-atomic="true">—</div>
-          <p class="breakdown-caption">Analysis share</p>
-          <div id="share-track" class="share-track" role="img" aria-label="Analysis shares"></div>
-          <div id="share-rows" class="area-list"></div>
-        </section>
-        <section class="metric-panel evidence-panel" aria-labelledby="evidence-heading">
-          <div class="metric-heading"><h2 id="evidence-heading">Evidence completeness</h2></div>
-          <div class="metric-value" id="completeness-value" aria-live="polite" aria-atomic="true">—</div>
-          <div id="completeness-track" class="overall-track" role="progressbar" aria-label="Evidence completeness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-          <p id="coverage-caption" class="coverage-caption" aria-live="polite">Coverage by area</p>
-          <div id="coverage-rows" class="area-list"></div>
-        </section>
-      </div>
-      <div class="conversation-entry-wrap">
-        <div class="conversation-entry">
-          <button class="icon-button attachment-button" id="attach-main" aria-label="Upload a PDF, TXT or Markdown document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 13 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l9-9a2 2 0 0 1 3 3L6 15a1 1 0 0 0 2 2l8-8"/></svg></button>
-          <button class="conversation-placeholder" id="open-chat">Share a need, concern or viewing note…</button>
-          <button class="send-circle" id="open-chat-arrow" aria-label="Open your conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 14 8-14 8 3-8-3-8Zm3 8h11"/></svg></button>
+    <dialog id="guest-dialog" aria-labelledby="guest-heading">
+      <div class="sample-heading"><span>Free checklist · This tab only</span><button type="button" id="guest-close" aria-label="Close checklist">×</button></div>
+      <h2 id="guest-heading" tabindex="-1">Which home are you considering?</h2>
+      <form id="guest-form" autocomplete="off" novalidate>
+        <label>Address or nickname<input id="guest-address" autofocus maxlength="300" placeholder="e.g. Long Bay townhouse" required></label>
+        <label>Proposed offer (NZ$)<input id="guest-price" inputmode="numeric" maxlength="15" placeholder="1,850,000" required></label>
+        <label>Maximum budget (NZ$) · Optional<input id="guest-budget" inputmode="numeric" maxlength="15" placeholder="2,000,000"></label>
+        <p id="guest-error" role="alert"></p>
+        <button class="primary" type="submit">Show my checklist →</button>
+        <p class="guest-note">No login or API key. Your entries stay on this page and clear on reload.</p>
+      </form>
+      <section id="guest-result" hidden>
+        <div class="guest-bar"><strong id="guest-total"></strong><button type="button" id="guest-edit">Edit</button></div>
+        <div id="guest-diff"></div>
+        <div class="sample-checks">
+          <h3>What have you checked? <span id="guest-count"></span></h3>
+          <label><input type="checkbox">Building report</label>
+          <label><input type="checkbox">Record of title</label>
+          <label><input type="checkbox">Insurance quote</label>
         </div>
-        <p class="conversation-caption">Priorities update automatically from your conversation.</p>
+        <div class="sample-next" aria-live="polite"><strong id="guest-step"></strong><p id="guest-question"></p></div>
+        <p class="guest-note">Based on your entries only. No property records have been checked.</p>
+        <details class="guest-save"><summary>Save or compare homes</summary>
+          <p class="guest-note">Sign in to review and save your address and offer. This tab holds those two fields for up to 10 minutes during sign-in. Your budget and ticks stay out of your account.</p>
+          <a id="guest-login" href="/signin-with-chatgpt?return_to=/">Continue with ChatGPT ↗</a>
+          <p id="guest-transfer-error" role="alert"></p>
+        </details>
+        <button id="guest-clear" type="button">Clear and start over</button>
+      </section>
+    </dialog>
+    <dialog id="sample-dialog" aria-labelledby="example-title">
+      <div class="sample-heading"><span>Fictional example · Nothing saved</span><button type="button" id="close-example" aria-label="Close example" autofocus>×</button></div>
+      <h2 id="example-title">A home in Long Bay</h2>
+      <div class="offer-panel">
+            <label for="detail-price">Example offer <span>NZ$2m budget</span></label>
+            <output for="detail-price">NZ$1,850,000</output>
+            <input type="range" id="detail-price" min="1600000" max="2200000" step="5000" value="1850000" aria-label="Example offer in New Zealand dollars">
+            <div class="offer-gap">NZ$150,000 below budget</div>
+          </div>
+      <div class="sample-checks">
+        <h3>What have you checked? <span id="check-count">0 / 3</span></h3>
+        <label><input type="checkbox" id="check-report">Building report</label>
+        <label><input type="checkbox" id="check-title">Record of title</label>
+        <label><input type="checkbox" id="check-cover">Insurance quote</label>
       </div>
+      <div class="sample-next" aria-live="polite"><strong id="next-title"></strong><p id="next-question"></p></div>
+      <button type="button" id="reset-example">Reset example</button>
+    </dialog>
+    <section id="decision-page" class="decision-page" hidden>
+      <div class="property-context"><button id="focus-back-home" class="icon-button" type="button" aria-label="Add or open another home">‹</button><div class="property-identity"><button id="open-homes" class="property-switcher" type="button" aria-haspopup="dialog" aria-controls="homes-dialog" aria-label="Switch current home"><span id="current-address"></span><span id="header-offer" class="header-offer"></span><span class="property-switch-chevron" aria-hidden="true">⌄</span></button><button id="listing-status" class="listing-status" aria-label="Inspect listing availability" hidden></button></div><button id="open-team-options" class="icon-button" type="button" aria-label="Projects and settings">···</button></div>
+      <div class="consumer-workspace-heading"><p class="eyebrow">YOUR HOME WORKSPACE</p><h1 tabindex="-1">Your next step</h1></div>
+      <section id="decision-brief" class="decision-brief" aria-label="Current conditional conclusion" hidden></section>
+      <nav class="property-tools" aria-label="Home decision tools"><button id="open-dossier" type="button" aria-haspopup="dialog" aria-controls="dossier-dialog">Home details</button><button id="open-preferences" type="button">My needs</button><button id="open-compare" type="button">Compare</button><details class="consumer-more-tools"><summary>More</summary><button id="open-scenario" type="button">Try another price</button></details></nav>
+      <details class="consumer-followups"><summary>Saved next steps</summary><section id="home-follow-ups" aria-label="Saved follow-ups" hidden></section><p id="follow-up-error" class="form-error" role="alert" hidden></p></details>
+      <details id="consumer-notes" class="consumer-notes"><summary>Notes &amp; documents <span>Save what you learn</span></summary>
+      <div class="focus-team-bar" aria-label="Your team and current decision">
+        <button id="open-team-room" class="focus-team-entry" type="button" aria-haspopup="dialog" aria-controls="team-room-dialog"><span class="focus-team-label">Six perspectives</span><span id="focus-team-portraits" class="focus-team-portraits" aria-hidden="true"></span><span class="focus-team-chevron" aria-hidden="true">›</span></button>
+        <span id="focus-keyboard-property" class="focus-keyboard-property"></span>
+        <button id="focus-score" class="focus-score" type="button" aria-label="Open purchase support explanation"><span>Purchase support</span><strong id="focus-score-value">—</strong></button>
+      </div>
+      <div class="idg-decision-layout">
+        <section id="chat-dialog" class="conversation-panel" aria-labelledby="chat-heading">
+          <div class="chat-header"><div><h2 id="chat-heading">Notes for this home</h2><p id="chat-processing-notice" class="sr-only">Check the free test details for processing, storage and deletion before sending notes or extracts.</p></div><span class="conversation-live" role="status" aria-live="polite" aria-atomic="true"><i aria-hidden="true"></i><span id="conversation-status">Team space</span></span></div>
+          <p id="pilot-processing-inline" class="pilot-processing-inline">Before sending notes or readable extracts, check the free test details above for AI processing. Original PDFs stay in your browser.</p>
+          <div id="idg-chat-guidance" class="conversation-recipient" hidden inert><label for="chat-recipient">To</label><select id="chat-recipient" aria-label="Message recipient"><option value="team">Home team · Auto</option><option value="market">Scout · Market</option><option value="finance">Penny · Finance</option><option value="property">Oak · Property</option><option value="location">Atlas · Location</option><option value="preference">Mira · Preferences</option><option value="verification">Vera · Verification</option></select><button id="chat-evidence" type="button" class="text-button" hidden>View evidence</button></div>
+          <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <button id="chat-latest" class="chat-latest" type="button" hidden>New messages · Jump to latest ↓</button>
+          <div id="chat-suggestions" class="chat-suggestions" aria-label="Suggested questions · edit before sending"></div>
+          <p id="chat-error" class="form-error chat-error" role="alert" hidden></p>
+          <p id="composer-home-label" class="sr-only"></p><p id="voice-status" class="composer-status" role="status" hidden></p><p id="document-status" class="composer-status" role="status" hidden></p>
+          <div id="focus-recipient" class="focus-recipient" hidden><button id="focus-recipient-open" type="button"></button><button id="focus-recipient-clear" type="button" aria-label="Send to the whole team instead">×</button></div>
+          <form id="chat-form" class="chat-form">
+            <button class="icon-button attachment-button" id="attach-chat" type="button" aria-label="Attach a PDF, TXT or Markdown document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 13 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l9-9a2 2 0 0 1 3 3L6 15a1 1 0 0 0 2 2l8-8"/></svg></button>
+            <label class="sr-only" for="chat-text">Your message</label><textarea id="chat-text" rows="1" maxlength="20000" enterkeyhint="send" placeholder="Add a viewing note or paste an extract…"></textarea>
+            <button id="voice-chat" class="icon-button voice-button" type="button" aria-label="Use voice to write a draft"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 10v1a6 6 0 0 0 12 0v-1M12 17v4m-4 0h8"/></svg></button>
+            <button class="primary" id="chat-send" type="submit" aria-label="Send message"><span aria-hidden="true">↑</span></button>
+          </form>
+        </section>
+      </div>
+      </details>
+      <dialog id="team-room-dialog" class="detail-dialog team-room-dialog" aria-labelledby="team-room-heading" data-room-tab="home">
+        <div class="dialog-top"><div><p class="room-eyebrow">YOUR HOME TEAM</p><h2 id="team-room-heading">A little company.</h2></div><button class="icon-button" data-close="team-room-dialog" aria-label="Return to conversation">×</button></div>
+        <div class="room-tabs" role="tablist" aria-label="Team space"><button id="room-tab-home" type="button" role="tab" aria-selected="true" aria-controls="room-home">On this home</button><button id="room-tab-tea" type="button" role="tab" aria-selected="false" aria-controls="room-tea" tabindex="-1">Tea break <span aria-hidden="true">☕</span></button></div>
+        <aside class="idg-workroom" aria-labelledby="idg-team-heading">
+          <section class="idg-team-stage">
+            <div class="idg-team-heading"><div><p class="idg-eyebrow">SIX PERSPECTIVES</p><h1 id="idg-team-heading">Meet your team</h1></div>
+              <div class="team-menu-wrap"><button id="team-menu-button" class="icon-button" type="button" aria-label="Team settings" aria-haspopup="true" aria-expanded="false" aria-controls="team-menu">···</button>
+                <div id="team-menu" class="team-menu" hidden>
+                  <p>Team settings</p>
+                  <button id="team-quiet" type="button" aria-pressed="false">Quiet mode</button>
+                  <details class="team-appearance"><summary>Appearance</summary><p id="team-selected-helper">Choose a colleague for a random look</p><button id="team-randomize" type="button" disabled>Random look</button><button id="team-undo" type="button" disabled>Undo last look</button></details>
+                  <button id="team-break" type="button">A tea-room moment</button>
+                  <button id="team-recent" type="button">Jump to conversation</button>
+                </div>
+              </div>
+            </div>
+            <p id="idg-team-summary" class="sr-only" role="status">Home team · Auto. Choose a colleague to direct your next message.</p>
+            <div id="idg-team" aria-label="Your six decision colleagues"></div>
+            <p class="team-gesture-hint">Tap to chat · Tap three times for a new look</p>
+            <details class="team-insights"><summary>Decision snapshot <span>Scores &amp; evidence</span></summary><div class="metric-grid" aria-label="Decision summary">
+              <section class="metric-panel support-panel" aria-labelledby="support-heading">
+                <h2 id="support-heading">Purchase support</h2>
+                <div class="metric-number-row"><div class="metric-value" id="support-value" aria-live="polite" aria-atomic="true">—</div><button id="support-status" class="status-pill" aria-label="Explain purchase support status" aria-describedby="support-value" aria-live="polite">Provisional</button></div>
+                <p class="metric-footnote sr-only">Conditional score · not a probability</p>
+              </section>
+              <section class="metric-panel evidence-panel" aria-labelledby="evidence-heading">
+                <h2 id="evidence-heading">Evidence completeness</h2>
+                <div class="metric-number-row"><div class="metric-value" id="completeness-value" aria-live="polite" aria-atomic="true">—</div><button id="open-metrics" class="metric-details-button" aria-label="View breakdown of evidence completeness and analysis shares" aria-describedby="completeness-value">View breakdown</button></div>
+                <div id="completeness-track" class="overall-track sr-only" role="progressbar" aria-label="Evidence completeness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+              </section>
+            </div></details>
+          </section>
+          <section id="idg-guide" class="idg-guide" aria-label="Your selected colleague"></section>
+        </aside>
+
+        <section id="room-home" class="room-home" role="tabpanel" aria-labelledby="room-tab-home">
+          <div class="room-selected-actions"><button id="room-ask" class="primary" type="button">Ask the team <span aria-hidden="true">↗</span></button><button id="room-evidence" class="text-button" type="button" hidden>View evidence</button><button id="room-auto" class="text-button" type="button" hidden>Team Auto</button></div>
+          <button id="start-huddle" class="room-huddle-button" type="button"><span class="huddle-icon" aria-hidden="true">✳</span><span><strong>Start a short huddle</strong><small>Three perspectives. Then it’s your turn.</small></span><span aria-hidden="true">↗</span></button>
+          <div class="room-brief"><span class="room-section-label">YOUR BRIEF</span><p id="team-brief-summary">Share what matters in the conversation.</p></div>
+          <div class="room-property"><span class="room-section-label">THIS HOME</span><div class="property-actions"><button class="price-context" id="open-price" aria-label="Change expected purchase price"><span>Expected price</span><strong id="current-price"></strong></button><div class="review-control"><button id="view-review" class="text-button" type="button" aria-describedby="review-status">View review <span aria-hidden="true">↗</span></button><span id="review-status" role="status" aria-live="polite">Ready to review</span></div></div></div>
+          <button id="room-settings" class="text-button room-settings" type="button">Projects &amp; settings <span aria-hidden="true">↗</span></button>
+        </section>
+        <section id="room-tea" class="room-tea" role="tabpanel" aria-labelledby="room-tab-tea" hidden>
+          <p class="room-note">A little off-topic. These chats stay out of your home decision.</p>
+          <div id="lounge-messages" class="lounge-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <button id="lounge-moment" class="text-button" type="button">Start a tea-room moment <span aria-hidden="true">↗</span></button>
+          <form id="lounge-form" class="lounge-form"><label class="sr-only" for="lounge-text">Message in the tea room</label><input id="lounge-text" maxlength="1000" autocomplete="off" placeholder="Join the conversation…"><button id="lounge-send" class="primary" type="submit" aria-label="Send tea-room message">↑</button></form>
+        </section>
+        <p id="team-space-error" class="form-error" role="alert" hidden></p>
+        <p class="room-preview-note">Preview · scripted character conversations</p>
+      </dialog>
     </section>
   </main>
   <p id="app-error" class="toast" role="alert" hidden></p>
   <input id="document-file" type="file" accept=".pdf,.txt,.md" hidden>
 
-  <dialog id="chat-dialog" class="chat-dialog" aria-labelledby="chat-heading">
-    <div class="chat-header"><div><h2 id="chat-heading">Your conversation</h2><p>Your needs shape this decision.</p></div><button class="icon-button" data-close="chat-dialog" aria-label="Close conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-    <div id="chat-messages" class="chat-messages" aria-live="polite" aria-relevant="additions"></div>
-    <div id="chat-suggestions" class="chat-suggestions"><button data-suggestion="Commute is my top priority.">Commute matters most</button><button data-suggestion="I loved the natural light at the viewing.">Share a viewing impression</button><button data-suggestion="My maximum purchase budget is NZ$900,000.">Add a budget limit</button></div>
-    <p id="chat-error" class="form-error chat-error" role="alert" hidden></p>
-    <form id="chat-form" class="chat-form"><label class="sr-only" for="chat-text">Your message</label><textarea id="chat-text" rows="3" maxlength="20000" placeholder="Tell us about your needs, concerns or a viewing…"></textarea><div class="chat-actions"><button class="text-button" id="attach-chat" type="button">Attach a document</button><button class="primary" id="chat-send" type="submit">Send <span aria-hidden="true">↗</span></button></div></form>
+  <dialog id="pilot-dialog" class="detail-dialog pilot-dialog" aria-labelledby="pilot-heading">
+    <div class="dialog-top"><h2 id="pilot-heading">Free test · Your research choices</h2><button class="icon-button" data-close="pilot-dialog" type="button" aria-label="Close research choices">×</button></div>
+    <p>Research is optional. You can use your home workspace without joining. We are testing data coverage, useful help and interest in a future paid service. Free use and price choices do not prove willingness to pay.</p>
+    <details class="pilot-privacy"><summary>What is recorded, and how to leave</summary><p>With your agreement, we record your consent version, basic activity types and times, and the feedback you choose to submit, linked to your account. Activity records do not contain your address, proposed price, chat or document extracts. Please keep personal or third-party information out of feedback.</p><p>Research records expire after 30 days and are no longer used for research; expired records are cleaned up during later research activity. You can withdraw now to delete all your research records, even after the test or your agreement ends. Withdrawal keeps your normal homes, notes and shared preferences. Deleting a home is a separate action in Projects &amp; settings.</p><p>Separate minimal hashed operational quota records remain after research withdrawal; they expire within 30 days and are cleaned up when later requests are processed. They retain request category (activity or feedback), time and hashes to enforce limits, with no feedback comments, specific activity details or home references. Separate service-usage accounting keeps opaque account, home and source identifiers and token/cost totals for budget enforcement and billing review; deleting a home does not reset these accounting records.</p><p>Separate hashed withdrawal-choice tokens, expiring within 30 days, prevent older joining requests from undoing withdrawal; they contain no participation history, answers or home content.</p><p>The service operator can review research records. The study does not record audio or video, contact you for marketing, or publicly share your personal records. Your ordinary workspace keeps its existing storage rules. Only submit documents you have permission to use and send for processing.</p></details>
+    <p id="pilot-dialog-processing" class="pilot-processing-inline">Checking the current source-reading service…</p>
+    <p id="pilot-consent-status" role="status" aria-live="polite">Sign in to choose whether to join the research.</p>
+    <a id="pilot-signin" class="account-link" href="/signin-with-chatgpt?return_to=/">Sign in with ChatGPT</a>
+    <form id="pilot-consent-form" novalidate>
+      <label id="pilot-choice" class="pilot-choice"><input id="pilot-accept" type="checkbox"> <span>I have read the research information and agree to the optional activity and feedback research.</span></label>
+      <div class="pilot-actions"><button id="pilot-join" class="primary" type="submit" disabled>Join optional research</button><button id="pilot-withdraw" class="text-button" type="button" hidden>Withdraw &amp; delete research records</button><button id="pilot-refresh" class="text-button" type="button">Check research status</button></div>
+    </form>
+    <p id="pilot-error" class="form-error" role="alert" hidden></p>
+    <p id="pilot-measurement-status" class="input-hint" role="status" hidden></p>
+    <form id="pilot-feedback-form" class="pilot-feedback-form" novalidate>
+      <fieldset id="pilot-feedback-fields" disabled><legend>Tell us about one task</legend>
+        <p class="input-hint">Feedback is optional. No payment will be taken. You can leave any time.</p>
+        <label for="pilot-taskOutcome">Did you complete the task you came to do?</label><select id="pilot-taskOutcome" name="taskOutcome"><option value="">Choose an answer</option><option value="complete">Completed</option><option value="partial">Partly completed</option><option value="not_completed">Could not complete it</option></select>
+        <label for="pilot-sourceLocated">Could you find the original source for an important point?</label><select id="pilot-sourceLocated" name="sourceLocated"><option value="">Choose an answer</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option></select>
+        <label for="pilot-nextStepClear">Do you know who to ask, what to ask and why?</label><select id="pilot-nextStepClear" name="nextStepClear"><option value="">Choose an answer</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option></select>
+        <label for="pilot-additionalValue">Compared with your usual approach, what did this add?</label><select id="pilot-additionalValue" name="additionalValue"><option value="">Choose an answer</option><option value="new_info">Useful new information</option><option value="organisation">Better organisation of what I knew</option><option value="change_next_action">Changed what I would do next</option><option value="none">No extra help</option><option value="unsure">Not sure</option></select>
+        <label for="pilot-failureCategory">What was the main problem, if any?</label><select id="pilot-failureCategory" name="failureCategory"><option value="">Choose an answer</option><option value="usability">Hard to use or understand</option><option value="data_missing">Missing information</option><option value="wrong_info">Information looked wrong</option><option value="technical">A technical failure</option><option value="other">Another problem</option><option value="none">No problem</option></select>
+        <label for="pilot-paymentIntent">For a future 30-day single-home workspace with source-linked research and follow-up tracking, what would you consider paying?</label><select id="pilot-paymentIntent" name="paymentIntent"><option value="skip">Skip this question</option><option value="would_not_pay">I would not pay</option><option value="nzd19">NZ$19</option><option value="nzd39">NZ$39</option><option value="nzd79">NZ$79</option><option value="unsure">Not sure</option></select>
+        <p class="input-hint">These are experimental one-off prices, not an offer or order. Professional checks are not included.</p>
+        <label for="pilot-comment">Anything else? <span class="input-hint">Optional · up to 600 characters</span></label><textarea id="pilot-comment" name="comment" maxlength="600" rows="3" placeholder="Please do not include your address, finances or other people's personal information."></textarea>
+        <button id="pilot-feedback-send" class="primary" type="submit">Send feedback</button>
+      </fieldset>
+    </form>
+    <p id="pilot-feedback-status" role="status" aria-live="polite"></p>
+    <p class="input-hint">To continue without research, close this window. Your choice does not change the basic home workspace.</p>
   </dialog>
 
+  <dialog id="metrics-dialog" class="detail-dialog metrics-dialog" aria-labelledby="metrics-heading">
+    <div class="dialog-top"><h2 id="metrics-heading">Behind the percentages</h2><button class="icon-button" data-close="metrics-dialog" aria-label="Close metric details">×</button></div>
+    <div class="metrics-breakdown">
+      <section><h3>Evidence completeness</h3><p class="idg-metric-note">Collected information. Accuracy and missing checks still need review.</p><p id="coverage-caption" class="coverage-caption" aria-live="polite">Coverage by area</p><div id="coverage-rows" class="area-list"></div></section>
+      <section><h3>Analysis share</h3><p class="idg-metric-note">How your priorities weight the decision. Purchase support is conditional on these inputs, not a chance of success.</p><div id="share-track" class="share-track" role="img" aria-label="Analysis shares"></div><div id="share-rows" class="area-list"></div></section>
+    </div>
+    <button class="text-button" id="open-support-details" type="button">Review purchase support calculation ↗</button>
+  </dialog>
   <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-heading"><div class="dialog-top"><h2 id="detail-heading"></h2><button class="icon-button" data-close="detail-dialog" aria-label="Close details">×</button></div><div id="detail-content"></div></dialog>
-  <dialog id="about-dialog" class="detail-dialog" aria-labelledby="about-heading"><div class="dialog-top"><h2 id="about-heading">About this preview</h2><button class="icon-button" data-close="about-dialog" aria-label="Close preview information">×</button></div><p id="about-app">This is a local, interactive MVP. “Example address, Auckland” uses synthetic information. Real addresses trigger LINZ, Council flood and dated Council rating valuation checks, followed by six source-bound AI analysis roles. Open a category or purchase support status for results.</p><p>Purchase support is a decision score, not a success probability. Council CV is a dated rating valuation, not a current market estimate or recorded sale. Missing comparable sales, building, legal and finance evidence keeps support unavailable; AI cannot invent the missing utilities.</p><p id="about-data">Only address and geometry go to public data providers. Relevant source excerpts, expected price and your notes are sent to OpenAI through the locally signed-in Codex CLI; this uses your existing Codex quota. Raw files are not uploaded. The named demo makes no model calls. Saved projects expire after 30 days.</p><h3>Your saved projects</h3><div id="saved-projects"></div><button id="request-delete" class="danger-button" hidden>Delete this project</button></dialog>
-  <dialog id="price-dialog" class="detail-dialog" aria-labelledby="price-heading"><div class="dialog-top"><h2 id="price-heading">Expected purchase price</h2><button class="icon-button" data-close="price-dialog" aria-label="Cancel price change">×</button></div><form id="price-form" novalidate><label class="sr-only" for="new-price">Expected purchase price in NZ dollars</label><div class="currency-field"><span aria-hidden="true">NZ$</span><input id="new-price" inputmode="decimal" required></div><p id="price-error" class="form-error" role="alert" hidden></p><p>Your purchase budget, if supplied, stays separate.</p><button class="primary" id="price-save" type="submit">Update decision</button></form></dialog>
-  <dialog id="delete-dialog" class="detail-dialog" aria-labelledby="delete-heading"><h2 id="delete-heading">Delete this project?</h2><p id="delete-explanation">This removes its notes, documents and calculations from this local app.</p><div class="dialog-actions"><button class="text-button" data-close="delete-dialog">Keep project</button><button class="danger-button" id="confirm-delete">Delete project</button></div></dialog>
+  <dialog id="about-dialog" class="detail-dialog" aria-labelledby="about-heading">
+    <div class="dialog-top"><h2 id="about-heading">Settings &amp; help</h2><button class="icon-button" data-close="about-dialog" aria-label="Close projects and settings">×</button></div>
+    <div id="byok-settings"></div>
+    <details id="free-pilot" class="pilot-strip">
+      <summary><span class="pilot-badge">FREE TEST</span> Free test · Research &amp; feedback</summary>
+      <div class="pilot-strip-body">
+        <p>Review one home, its proposed price and your priorities. Find an important unknown, check its source and choose a next step. Two-home comparison and What if? remain available. Missing information stays unknown; this is not legal, lending, valuation or building clearance.</p>
+        <p id="pilot-public-status" role="status">Checking the free test details…</p>
+        <p id="pilot-processing">AI source-reading availability is being checked. You do not need an API key.</p>
+        <div class="pilot-actions"><button id="pilot-start" class="text-button" type="button">Start with a home ↓</button><button id="pilot-open" class="text-button" type="button" aria-haspopup="dialog" aria-controls="pilot-dialog">Optional research &amp; feedback</button></div>
+      </div>
+    </details>
+    <p id="idg-test-banner" class="idg-test-banner" hidden></p>
+    <p id="runtime-notice" class="demo-note" hidden></p>
+    <section class="account-section"><h3>Your account</h3><p id="account-status">Checking your account…</p><div class="workspace-actions"><a id="account-signin" class="account-link" href="/signin-with-chatgpt?return_to=/">Sign in with ChatGPT</a><a id="account-signout" class="account-link" href="/signout-with-chatgpt?return_to=/" hidden>Sign out</a><button id="legacy-import" class="text-button" type="button" hidden>Import previous browser projects</button></div></section>
+    <section class="saved-projects-section" aria-labelledby="saved-projects-heading"><h3 id="saved-projects-heading">Your saved homes <span id="home-count">0/2</span></h3><p class="report-intro">Keep up to two homes in your account. Your buyer preferences apply to both; each home keeps its own evidence and conversation.</p><div id="saved-projects"><button id="manage-homes" class="text-button" type="button">Manage your homes ↗</button></div><button id="request-delete" class="danger-button" hidden>Delete this home</button></section>
+    <details class="report-disclosure" id="preview-about"><summary>How the checks and scores work</summary><div class="report-disclosure-body"><p id="about-app">NZ Home Decision Platform 18 keeps up to two homes with shared buyer preferences. Saved inputs use deterministic calculations; character conversations are scripted. Public data checks require configured sources and usage limits. AI source reading requires current configuration and usage limits; see the free test details. Scanned-PDF OCR is unavailable.</p><p>Purchase support is a provisional utility score under the supplied information, price and priorities. It may use disclosed assumptions while evidence is incomplete. Missing checks and important constraints remain visible and can pause the score. It is not a probability of purchase success or appreciation.</p><p>Analysis share shows an area's current importance. Open an area to see its utility and weighted contribution. Evidence completeness measures collected inputs; it does not establish accuracy or property clearance. Council CV is a dated rating valuation, not a current market estimate or recorded sale.</p></div></details>
+    <details class="report-disclosure" id="preview-data"><summary>Data, privacy &amp; storage</summary><div class="report-disclosure-body"><p id="about-data">Your account keeps up to two homes until you delete them. Readable extracts are saved with the selected home; original PDFs are not uploaded. Shared buyer preferences and usage totals are separate from home content. AI source reading requires current configuration and usage limits; see the free test details. Scanned-PDF OCR is unavailable. Optional browser dictation inserts an editable draft.</p></div></details>
+    <details class="report-disclosure" id="preview-helpers"><summary>Using the guided helpers</summary><div class="report-disclosure-body"><p>Choose a colleague to direct your next message, or leave Home team on Auto. Tap the same colleague three times for a random new look. Team settings lets you randomize or undo the last look. Names and responsibilities stay the same.</p><p>Platform 18 keeps your conversation in focus while you review one or two homes with shared buyer preferences. Compare homes or open What if? for a clearly labelled scenario; previews stay separate until you apply them. Open Team · 6 to choose a colleague, start a short huddle or visit Tea break. Typing pauses the next huddle turn; a saved requirement can update your brief. Tea-room conversations are saved separately and never add decision evidence. This preview uses scripted replies, not autonomous model calls. Purchase support and evidence remain available in the team space.</p></div></details>
+  </dialog>
+  <dialog id="price-dialog" class="detail-dialog" aria-labelledby="price-heading"><div class="dialog-top"><h2 id="price-heading">Proposed offer</h2><button class="icon-button" data-close="price-dialog" aria-label="Cancel price change">×</button></div><form id="price-form" novalidate><label for="new-price">Proposed offer in NZ dollars</label><div class="currency-field"><span aria-hidden="true">NZ$</span><input id="new-price" inputmode="numeric" required></div><p id="legacy-price-notice" hidden>This saved price includes cents and is kept exactly. Update without editing keeps it unchanged.</p><button id="replace-legacy-price" class="text-button" type="button" hidden>Enter a new whole-dollar price</button><p id="price-error" class="form-error" role="alert" hidden></p><p>Your purchase budget, if supplied, stays separate.</p><button class="primary" id="price-save" type="submit">Update decision</button></form></dialog>
+  <dialog id="delete-dialog" class="detail-dialog" aria-labelledby="delete-heading"><div class="dialog-top"><h2 id="delete-heading">Delete this home?</h2><button class="icon-button" data-close="delete-dialog" aria-label="Close delete confirmation">×</button></div><p id="delete-property-name" class="delete-property-name"></p><p id="delete-explanation">This removes this home's notes, documents and calculations. Shared buyer preferences stay available for your other home.</p><p id="delete-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button class="text-button" data-close="delete-dialog">Keep home</button><button class="danger-button" id="confirm-delete">Delete home</button></div></dialog>
+<dialog id="homes-dialog" class="detail-dialog property-dialog" aria-labelledby="homes-heading">
+    <div class="dialog-top"><h2 id="homes-heading">Your homes</h2><button class="icon-button" data-close="homes-dialog" aria-label="Close home switcher">×</button></div>
+    <p id="homes-capacity" class="workspace-muted">0 of 2 homes saved</p><p class="workspace-muted">Use one home on its own, or add a second to compare.</p>
+    <div id="homes-list" class="homes-list"></div><p id="homes-error" class="form-error" role="alert" hidden></p>
+    <div class="workspace-actions"><button id="add-home" class="primary" type="button">Add a home</button><button id="homes-compare" class="text-button" type="button">Compare homes ↗</button><button id="homes-preferences" class="text-button" type="button">Shared preferences ↗</button></div>
+  </dialog>
+  <dialog id="legacy-dialog" class="detail-dialog property-dialog" aria-labelledby="legacy-heading">
+    <div class="dialog-top"><h2 id="legacy-heading">Import previous projects?</h2><button class="icon-button" data-close="legacy-dialog" aria-label="Cancel project import">×</button></div>
+    <p>A project key from an earlier version is stored in this browser. Importing links those saved projects to your signed-in account.</p><p>Existing homes are kept. If importing takes you above two homes, you can review and remove homes before adding another.</p>
+    <p id="legacy-error" class="form-error" role="alert" hidden></p><div class="workspace-actions"><button class="text-button" data-close="legacy-dialog">Keep them separate</button><button id="confirm-legacy-import" class="primary" type="button">Import to this account</button></div>
+  </dialog>
+  <dialog id="preferences-dialog" class="detail-dialog property-dialog" aria-labelledby="preferences-heading">
+    <div class="dialog-top"><h2 id="preferences-heading">My needs</h2><button class="icon-button" data-close="preferences-dialog" aria-label="Close shared preferences">×</button></div>
+    <p id="preferences-version" class="workspace-muted"></p><p class="workspace-muted">These needs apply to both homes. Add what matters to you.</p>
+    <form id="preferences-form" novalidate><div class="workspace-fields">
+      <div class="workspace-field"><label for="preference-budget">Maximum budget · NZ$</label><input id="preference-budget" inputmode="numeric" placeholder="Unknown"><small>A firm limit for both homes.</small></div>
+      <div class="workspace-field"><label for="preference-bedrooms">Minimum bedrooms</label><input id="preference-bedrooms" inputmode="numeric" placeholder="Unknown"><label class="workspace-checkbox"><input id="preference-strict-bedrooms" type="checkbox"> Must meet this</label></div>
+      <div class="workspace-field"><label for="preference-commute">Maximum commute · minutes</label><input id="preference-commute" inputmode="numeric" placeholder="Unknown"><label class="workspace-checkbox"><input id="preference-strict-commute" type="checkbox"> Must meet this</label></div>
+
+
+      </div><details class="preference-details"><summary>Other needs &amp; finances</summary><p class="workspace-muted">Weighted needs can be traded off. Unknown fields remain unknown; a hard requirement below must pass independently.</p><div class="workspace-fields"><div class="workspace-field"><label for="preference-rate">Mortgage rate assumption · %</label><input id="preference-rate" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-term">Loan term · years</label><input id="preference-term" inputmode="numeric" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-garden">Garden preference</label><select id="preference-garden"><option value="">Not specified</option><option value="flexible">Flexible</option><option value="small">Small garden</option><option value="large">Large garden</option></select><small>Saved preference only — garden size is not included in the current fit calculation.</small></div><div class="workspace-field"><label for="preference-deposit">Available deposit · NZ$</label><input id="preference-deposit" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-income">Monthly take-home household income · NZ$</label><input id="preference-income" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-expenses">Monthly non-housing expenses · NZ$</label><input id="preference-expenses" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-debt">Monthly debt repayments · NZ$</label><input id="preference-debt" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-buffer">Monthly savings buffer · NZ$</label><input id="preference-buffer" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-loanLimit">Approved loan limit · NZ$</label><input id="preference-loanLimit" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-bathrooms">Preferred minimum bathrooms</label><input id="preference-bathrooms" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-parking">Preferred minimum covered parking</label><input id="preference-parking" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-transit">Preferred maximum walk to transit · minutes</label><input id="preference-transit" inputmode="decimal" placeholder="Unknown"></div></div></details><details class="preference-details"><summary>Hard requirements</summary><p class="workspace-muted">Hard requirements cannot be offset by a high weighted score. Unknown evidence does not count as a pass.</p><div class="workspace-fields"><div class="workspace-field"><label for="preference-hardBedrooms">Hard minimum bedrooms</label><input id="preference-hardBedrooms" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-hardBathrooms">Hard minimum bathrooms</label><input id="preference-hardBathrooms" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-hardParking">Hard minimum covered parking</label><input id="preference-hardParking" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-hardCommute">Hard maximum commute · minutes</label><input id="preference-hardCommute" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-hardTransit">Hard maximum walk to transit · minutes</label><input id="preference-hardTransit" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-hardOwnership">Hard maximum monthly ownership costs · NZ$</label><input id="preference-hardOwnership" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-requireFreehold">Freehold tenure</label><select id="preference-requireFreehold"><option value="">Unknown / not specified</option><option value="true">Required</option><option value="false">Not required</option></select></div><div class="workspace-field"><label for="preference-excludeMaterialIssues">No unresolved material condition issues</label><select id="preference-excludeMaterialIssues"><option value="">Unknown / not specified</option><option value="true">Required</option><option value="false">Not required</option></select></div><div class="workspace-field"><label for="preference-requireClearTitle">Clear title restrictions</label><select id="preference-requireClearTitle"><option value="">Unknown / not specified</option><option value="true">Required</option><option value="false">Not required</option></select></div></div></details><details class="preference-details"><summary>Priorities and daily routine</summary><p class="workspace-muted">Commute observations must match your destination, mode and time window. Changed travel plans need matching evidence.</p><div class="workspace-fields"><div class="workspace-field"><label for="preference-priorityLifestyle">Lifestyle needs</label><select id="preference-priorityLifestyle"><option value="">Default</option><option value="0.5">Lower · 0.5×</option><option value="1">Normal · 1×</option><option value="1.5">Higher · 1.5×</option><option value="2">Highest · 2×</option></select></div><div class="workspace-field"><label for="preference-priorityLocation">Location</label><select id="preference-priorityLocation"><option value="">Default</option><option value="0.5">Lower · 0.5×</option><option value="1">Normal · 1×</option><option value="1.5">Higher · 1.5×</option><option value="2">Highest · 2×</option></select></div><div class="workspace-field"><label for="preference-priorityMarket">Market price</label><select id="preference-priorityMarket"><option value="">Default</option><option value="0.5">Lower · 0.5×</option><option value="1">Normal · 1×</option><option value="1.5">Higher · 1.5×</option><option value="2">Highest · 2×</option></select></div><div class="workspace-field"><label for="preference-priorityProperty">Property quality and risk</label><select id="preference-priorityProperty"><option value="">Default</option><option value="0.5">Lower · 0.5×</option><option value="1">Normal · 1×</option><option value="1.5">Higher · 1.5×</option><option value="2">Highest · 2×</option></select></div><div class="workspace-field"><label for="preference-priorityViewing">Viewing notes and feelings</label><select id="preference-priorityViewing"><option value="">Default</option><option value="0.5">Lower · 0.5×</option><option value="1">Normal · 1×</option><option value="1.5">Higher · 1.5×</option><option value="2">Highest · 2×</option></select></div><div class="workspace-field"><label for="preference-priorityFinance">Mortgage and finances</label><select id="preference-priorityFinance"><option value="">Default</option><option value="0.5">Lower · 0.5×</option><option value="1">Normal · 1×</option><option value="1.5">Higher · 1.5×</option><option value="2">Highest · 2×</option></select></div><div class="workspace-field"><label for="preference-destination">Commute destination</label><input id="preference-destination" maxlength="1000" placeholder="Unknown"></div><div class="workspace-field"><label for="preference-commuteMode">Commute mode</label><input id="preference-commuteMode" maxlength="1000" placeholder="Unknown"><small>For example: car, bus or train. Evidence must match this mode.</small></div><div class="workspace-field"><label for="preference-commuteTime">Commute time window</label><input id="preference-commuteTime" maxlength="1000" placeholder="Unknown"><small>For example: weekday arrival by 8:30 am.</small></div><div class="workspace-field"><label for="preference-budgetFlexibility">Budget flexibility</label><select id="preference-budgetFlexibility"><option value="">Not specified</option><option value="fixed">Fixed</option><option value="flexible">Flexible within the cap</option></select><small>Your maximum purchase budget remains a hard cap.</small></div><div class="workspace-field"><label for="preference-notes">Other notes</label><input id="preference-notes" maxlength="1000" placeholder="Unknown"><small>Saved notes only — free text is not automatically included in the fit calculation.</small></div></div></details><p id="preferences-error" class="form-error" role="alert" hidden></p><div class="workspace-actions"><button id="preferences-save" class="primary" type="submit">Save my needs</button><button id="preferences-reload" class="text-button" type="button">Reload saved preferences</button></div></form>
+  </dialog>
+  <dialog id="dossier-dialog" class="detail-dialog property-dialog dossier-dialog" aria-labelledby="dossier-heading">
+    <div class="dialog-top"><h2 id="dossier-heading">Home details</h2><button class="icon-button" data-close="dossier-dialog" aria-label="Close dossier">×</button></div>
+    <h3 id="dossier-property"></h3><p id="dossier-error" class="form-error" role="alert" hidden></p><div id="dossier-content"></div>
+  </dialog>
+  <dialog id="comparison-dialog" class="detail-dialog property-dialog comparison-dialog" aria-labelledby="comparison-heading">
+    <div class="dialog-top"><h2 id="comparison-heading">Compare your homes</h2><button class="icon-button" data-close="comparison-dialog" aria-label="Close comparison">×</button></div>
+    <div id="comparison-content" class="comparison-content"></div><p id="comparison-error" class="form-error" role="alert" hidden></p><button id="comparison-retry" class="text-button" type="button">Refresh comparison</button>
+  </dialog>
+  <dialog id="scenario-dialog" class="detail-dialog property-dialog scenario-dialog" aria-labelledby="scenario-heading">
+    <div class="dialog-top"><h2 id="scenario-heading">Try another price or assumption</h2><button id="scenario-close" class="icon-button" data-close="scenario-dialog" aria-label="Exit scenario without applying">×</button></div>
+    <p id="scenario-state" class="simulation-label" role="status">Simulation — not saved</p><h3 id="scenario-property"></h3><p id="scenario-saved-offer" class="workspace-muted"></p><p class="workspace-muted">Try an offer or preference change. Preview first, then choose what to apply. A proposed offer is not a recorded sale price.</p>
+    <form id="scenario-form" novalidate><div class="workspace-field"><label for="scenario-offer">Scenario proposed offer · NZ$</label><input id="scenario-offer" inputmode="decimal" required></div>
+      <details class="scenario-assumptions"><summary>Buyer and mortgage assumptions</summary><div class="workspace-fields">
+      <div class="workspace-field"><label for="scenario-budget">Maximum purchase budget · NZ$</label><input id="scenario-budget" inputmode="numeric" placeholder="Unknown"><small>Your budget is always a hard maximum.</small></div>
+      <div class="workspace-field"><label for="scenario-bedrooms">Minimum bedrooms</label><input id="scenario-bedrooms" inputmode="numeric" placeholder="Unknown"><label class="workspace-checkbox"><input id="scenario-strict-bedrooms" type="checkbox"> Treat as a hard requirement</label></div>
+      <div class="workspace-field"><label for="scenario-commute">Maximum commute · minutes</label><input id="scenario-commute" inputmode="numeric" placeholder="Unknown"><label class="workspace-checkbox"><input id="scenario-strict-commute" type="checkbox"> Treat as a hard requirement</label></div>
+      <div class="workspace-field"><label for="scenario-rate">Mortgage rate assumption · %</label><input id="scenario-rate" inputmode="decimal" placeholder="Unknown"></div>
+      <div class="workspace-field"><label for="scenario-term">Loan term · years</label><input id="scenario-term" inputmode="numeric" placeholder="Unknown"></div>
+      <div class="workspace-field"><label for="scenario-garden">Garden preference</label><select id="scenario-garden"><option value="">Not specified</option><option value="flexible">Flexible</option><option value="small">Small garden</option><option value="large">Large garden</option></select><small>Saved preference only — garden size is not included in the current fit calculation.</small></div></div></details>
+      <details class="preference-details"><summary>Household finances and other weighted needs</summary><p class="workspace-muted">Weighted needs can be traded off. Unknown fields remain unknown; a hard requirement below must pass independently.</p><div class="workspace-fields"><div class="workspace-field"><label for="scenario-deposit">Available deposit · NZ$</label><input id="scenario-deposit" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-income">Monthly take-home household income · NZ$</label><input id="scenario-income" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-expenses">Monthly non-housing expenses · NZ$</label><input id="scenario-expenses" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-debt">Monthly debt repayments · NZ$</label><input id="scenario-debt" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-buffer">Monthly savings buffer · NZ$</label><input id="scenario-buffer" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-loanLimit">Approved loan limit · NZ$</label><input id="scenario-loanLimit" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-bathrooms">Preferred minimum bathrooms</label><input id="scenario-bathrooms" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-parking">Preferred minimum covered parking</label><input id="scenario-parking" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-transit">Preferred maximum walk to transit · minutes</label><input id="scenario-transit" inputmode="decimal" placeholder="Unknown"></div></div></details><details class="preference-details"><summary>Hard requirements</summary><p class="workspace-muted">Hard requirements cannot be offset by a high weighted score. Unknown evidence does not count as a pass.</p><div class="workspace-fields"><div class="workspace-field"><label for="scenario-hardBedrooms">Hard minimum bedrooms</label><input id="scenario-hardBedrooms" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-hardBathrooms">Hard minimum bathrooms</label><input id="scenario-hardBathrooms" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-hardParking">Hard minimum covered parking</label><input id="scenario-hardParking" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-hardCommute">Hard maximum commute · minutes</label><input id="scenario-hardCommute" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-hardTransit">Hard maximum walk to transit · minutes</label><input id="scenario-hardTransit" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-hardOwnership">Hard maximum monthly ownership costs · NZ$</label><input id="scenario-hardOwnership" inputmode="decimal" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-requireFreehold">Freehold tenure</label><select id="scenario-requireFreehold"><option value="">Unknown / not specified</option><option value="true">Required</option><option value="false">Not required</option></select></div><div class="workspace-field"><label for="scenario-excludeMaterialIssues">No unresolved material condition issues</label><select id="scenario-excludeMaterialIssues"><option value="">Unknown / not specified</option><option value="true">Required</option><option value="false">Not required</option></select></div><div class="workspace-field"><label for="scenario-requireClearTitle">Clear title restrictions</label><select id="scenario-requireClearTitle"><option value="">Unknown / not specified</option><option value="true">Required</option><option value="false">Not required</option></select></div></div></details><details class="preference-details"><summary>Priorities and daily routine</summary><p class="workspace-muted">Commute observations must match your destination, mode and time window. Changed travel plans need matching evidence.</p><div class="workspace-fields"><div class="workspace-field"><label for="scenario-priorityLifestyle">Lifestyle needs</label><select id="scenario-priorityLifestyle"><option value="">Default</option><option value="0.5">Lower · 0.5×</option><option value="1">Normal · 1×</option><option value="1.5">Higher · 1.5×</option><option value="2">Highest · 2×</option></select></div><div class="workspace-field"><label for="scenario-priorityLocation">Location</label><select id="scenario-priorityLocation"><option value="">Default</option><option value="0.5">Lower · 0.5×</option><option value="1">Normal · 1×</option><option value="1.5">Higher · 1.5×</option><option value="2">Highest · 2×</option></select></div><div class="workspace-field"><label for="scenario-priorityMarket">Market price</label><select id="scenario-priorityMarket"><option value="">Default</option><option value="0.5">Lower · 0.5×</option><option value="1">Normal · 1×</option><option value="1.5">Higher · 1.5×</option><option value="2">Highest · 2×</option></select></div><div class="workspace-field"><label for="scenario-priorityProperty">Property quality and risk</label><select id="scenario-priorityProperty"><option value="">Default</option><option value="0.5">Lower · 0.5×</option><option value="1">Normal · 1×</option><option value="1.5">Higher · 1.5×</option><option value="2">Highest · 2×</option></select></div><div class="workspace-field"><label for="scenario-priorityViewing">Viewing notes and feelings</label><select id="scenario-priorityViewing"><option value="">Default</option><option value="0.5">Lower · 0.5×</option><option value="1">Normal · 1×</option><option value="1.5">Higher · 1.5×</option><option value="2">Highest · 2×</option></select></div><div class="workspace-field"><label for="scenario-priorityFinance">Mortgage and finances</label><select id="scenario-priorityFinance"><option value="">Default</option><option value="0.5">Lower · 0.5×</option><option value="1">Normal · 1×</option><option value="1.5">Higher · 1.5×</option><option value="2">Highest · 2×</option></select></div><div class="workspace-field"><label for="scenario-destination">Commute destination</label><input id="scenario-destination" maxlength="1000" placeholder="Unknown"></div><div class="workspace-field"><label for="scenario-commuteMode">Commute mode</label><input id="scenario-commuteMode" maxlength="1000" placeholder="Unknown"><small>For example: car, bus or train. Evidence must match this mode.</small></div><div class="workspace-field"><label for="scenario-commuteTime">Commute time window</label><input id="scenario-commuteTime" maxlength="1000" placeholder="Unknown"><small>For example: weekday arrival by 8:30 am.</small></div><div class="workspace-field"><label for="scenario-budgetFlexibility">Budget flexibility</label><select id="scenario-budgetFlexibility"><option value="">Not specified</option><option value="fixed">Fixed</option><option value="flexible">Flexible within the cap</option></select><small>Your maximum purchase budget remains a hard cap.</small></div><div class="workspace-field"><label for="scenario-notes">Other notes</label><input id="scenario-notes" maxlength="1000" placeholder="Unknown"><small>Saved notes only — free text is not automatically included in the fit calculation.</small></div></div></details><p id="scenario-error" class="form-error" role="alert" hidden></p><div class="workspace-actions"><button id="scenario-preview" class="primary" type="submit">Preview scenario</button><button id="scenario-reset" class="text-button" type="button">Reset</button><button id="scenario-exit" class="text-button" type="button">Exit without applying</button></div>
+    </form>
+    <details class="scenario-threshold-panel"><summary>When would an offer meet my conditions?</summary><p class="workspace-muted">Calculate separate limits using saved inputs, then try one in this scenario.</p><button id="load-boundaries" class="text-button" type="button">Calculate offer conditions</button><p id="boundary-error" class="form-error" role="alert" hidden></p><div id="scenario-boundaries" aria-live="polite"></div></details>
+    <div id="scenario-result" class="scenario-results" aria-live="polite"></div>
+    <div class="workspace-actions scenario-apply-actions"><button id="scenario-apply-offer" class="primary" type="button" hidden disabled>Apply offer to this home</button><button id="scenario-apply-preferences" class="primary" type="button" hidden disabled>Apply shared preferences</button><button id="scenario-apply-all" class="text-button" type="button" hidden disabled>Apply all reviewed changes</button></div>
+  </dialog>
+  <dialog id="problem-dialog" class="detail-dialog" aria-labelledby="problem-heading">
+    <div class="dialog-top"><h2 id="problem-heading">Problem report draft</h2><button class="icon-button" data-close="problem-dialog" aria-label="Close problem report">×</button></div>
+    <p>Saved in this browser. Review the draft before copying or downloading it to share.</p>
+    <label for="problem-text">Problem report text</label><textarea id="problem-text" class="problem-text" rows="14" spellcheck="false"></textarea>
+    <div class="dialog-actions"><button class="text-button" id="copy-problem" type="button">Copy problem report</button><button class="text-button" id="download-problem" type="button">Download problem report</button></div>
+    <p id="problem-status" role="status" aria-live="polite">Local draft. Submission status: not sent.</p>
+  </dialog>
 </body>
 </html>

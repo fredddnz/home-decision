@@ -1,0 +1,78 @@
+/* Atlas formal-DOM layout. Original styles -> Penny -> Atlas -> Scout -> root.
+   No state, animation, SVG paint, or handler ownership. */
+body.idg-theme { min-width:0; font-family:var(--idg-font); font-size:16px; line-height:1.5; }
+body.idg-theme :is(main,#entry,#decision-page,.entry-content,.metric-panel,.property-identity,.idg-role) { min-width:0; }
+body.idg-theme :is(button,input,textarea,select) { max-width:100%; }
+body.idg-theme :is(button,.text-button,.icon-button,.send-circle,.area-row,.listing-status) { min-width:44px; min-height:44px; touch-action:manipulation; }
+body.idg-theme :is(input,textarea,select),body.idg-theme .chat-form textarea { font-size:16px; }
+body.idg-theme :is(.input-hint,.address-status,.demo-note,.status-pill,.listing-status,.conversation-caption,.conversation-placeholder,.source-status,.detail-stat,.chat-suggestions button,.idg-role-title,.idg-role-label,.idg-role-status,.idg-role-attention,.idg-role-help,.idg-guide-note,.idg-fixture-notice,.idg-help,.idg-save-notice,.idg-trait,#idg-team-summary) { font-size:13px; line-height:1.5; }
+body.idg-theme :is(.property-context,.price-context,.metric-heading,.chat-header,.chat-actions,.dialog-actions,.dialog-top,.idg-team-heading,.idg-guide-actions) { flex-wrap:wrap; }
+body.idg-theme :is(.area-label,.source-item,.source-status,.source-link,.saved-project,.idg-role-title,.idg-role-status,.idg-role-attention,.idg-role-help,.idg-guide-note,.idg-fixture-notice,#current-address) { overflow-wrap:anywhere; white-space:normal; }
+body.idg-theme .price-context { white-space:normal; }
+body.idg-theme .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+body.idg-theme .metric-value { font-size:clamp(84px,10vw,160px); }
+body.idg-theme .conversation-entry-wrap { width:min(880px,100%); }
+body.idg-theme .conversation-entry { border-radius:var(--idg-radius); }
+body.idg-theme .send-circle { width:44px; height:44px; }
+body.idg-theme .icon-button { height:44px; flex-shrink:0; }
+body.idg-theme .chat-message { font-size:16px; }
+body.idg-theme dialog { max-width:calc(100% - 24px); overflow-wrap:anywhere; overscroll-behavior:contain; }
+body.idg-theme .chat-dialog { width:min(500px,calc(100% - 28px)); }
+body.idg-theme .chat-messages { min-width:0; min-height:0; overscroll-behavior:contain; }
+body.idg-theme .chat-header > div { min-width:0; flex:1 1 200px; }
+body.idg-theme .chat-actions { gap:12px; }
+body.idg-theme .dialog-top > h2 { min-width:0; flex:1 1 160px; }
+body.idg-theme .idg-team-stage { margin-block:24px; padding:24px; border-radius:var(--idg-radius); background:var(--idg-stage); }
+body.idg-theme .idg-team-heading { display:flex; align-items:baseline; justify-content:space-between; gap:8px 16px; }
+body.idg-theme .idg-team-heading h2 { font-size:22px; margin:0; }
+body.idg-theme .idg-team-heading p { font-size:13px; margin:0; }
+body.idg-theme #idg-team { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-block:18px; }
+body.idg-theme .idg-role { border:1px solid var(--idg-line); border-radius:var(--idg-radius); background:var(--idg-card); padding:12px; text-align:left; overflow-wrap:anywhere; white-space:normal; }
+body.idg-theme .idg-role :is(.idg-role-name,.idg-role-label,.idg-role-status) { display:block; }
+body.idg-theme .idg-role[aria-pressed='true'] { outline:2px solid var(--idg-accent); outline-offset:2px; }
+body.idg-theme #idg-guide { min-width:0; overflow-wrap:anywhere; }
+body.idg-theme :is(.idg-decision-layout,.idg-decision-summary,.idg-workroom,.idg-entry-stage) { min-width:0; }
+body.idg-theme .idg-entry-stage { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; width:100%; margin-block:24px; }
+body.idg-theme .idg-entry-stage .idg-avatar { display:block; width:100%; height:auto; aspect-ratio:240 / 188; max-height:100px; }
+body.idg-theme .idg-role .idg-avatar { display:block; width:100%; height:auto; aspect-ratio:240 / 188; max-height:132px; margin-inline:auto; }
+body.idg-theme .idg-role :is(button,.idg-role-select) { width:100%; white-space:normal; overflow-wrap:anywhere; }
+body.idg-theme .idg-role :is(p,h3) { margin:6px 0; }
+body.idg-theme .idg-role [aria-pressed='true'] { outline:2px solid var(--idg-accent); outline-offset:2px; }
+body.idg-theme .idg-guide-actions { display:flex; gap:12px; align-items:center; }
+body.idg-theme :is(button,a,input,textarea,select):focus-visible { outline:3px solid var(--idg-focus); outline-offset:3px; }
+@media (min-width:1280px) {
+  body.idg-theme .idg-decision-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:24px; align-items:start; }
+  body.idg-theme .idg-decision-summary .metric-grid { gap:14px; }
+  body.idg-theme .idg-decision-summary .metric-panel { padding:24px 18px; border-radius:var(--idg-radius); }
+  body.idg-theme .idg-decision-summary :is(.metric-heading h1,.metric-heading h2) { font-size:18px; }
+  body.idg-theme .idg-decision-summary .metric-value { font-size:80px; letter-spacing:-4px; }
+  body.idg-theme .idg-decision-summary .metric-value .percent { letter-spacing:-3px; }
+  body.idg-theme .idg-decision-summary .area-row { font-size:13px; gap:8px; }
+  body.idg-theme .idg-decision-summary .coverage-row { grid-template-columns:minmax(0,1fr) 40px; }
+  body.idg-theme .idg-decision-summary .coverage-row .mini-track { display:none; }
+  body.idg-theme .idg-decision-summary .conversation-entry-wrap { margin-top:24px; }
+  body.idg-theme .idg-workroom .idg-team-stage { margin-top:0; }
+}
+@media (max-width:900px) {
+  body.idg-theme .metric-panel { padding:27px 20px; }
+  body.idg-theme .metric-value { font-size:clamp(80px,12vw,108px); }
+}
+@media (max-width:640px) {
+  body.idg-theme .site-header { padding-inline:16px; gap:12px; height:auto; min-height:62px; flex-wrap:wrap; }
+  body.idg-theme .entry-page { padding:40px 16px; }
+  body.idg-theme .entry-content h1 { font-size:clamp(40px,12vw,49px); }
+  body.idg-theme #decision-page { width:calc(100% - 32px); }
+  body.idg-theme .metric-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+  body.idg-theme .metric-panel { padding:24px 20px; }
+  body.idg-theme .metric-value { font-size:108px; }
+  body.idg-theme .coverage-row { grid-template-columns:minmax(0,1fr) minmax(24px,64px) 43px; gap:8px; }
+  body.idg-theme .idg-team-stage { padding:18px 12px; }
+  body.idg-theme .chat-dialog { width:100%; max-width:100%; height:100dvh; margin:0; border-radius:0; }
+  body.idg-theme :is(.chat-header,.chat-messages,.chat-form) { padding-inline:16px; }
+  body.idg-theme .detail-dialog { padding:20px 16px; }
+}
+@media (max-width:600px) {
+  body.idg-theme #idg-team { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 8px; }
+  body.idg-theme .idg-role { padding:8px; }
+  body.idg-theme .idg-entry-stage { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}

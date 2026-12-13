@@ -1,0 +1,168 @@
+/* Office-life layout candidate. Load after finish.css; motion and face rules
+   are owned by Penny/Scout. No timers, keyframes, transitions or handlers here. */
+body.idg-theme :is(.idg-welcome-stage,.idg-team-stage,.idg-office-role,.idg-office-bubble,.idg-office-meeting) {
+  min-inline-size:0;
+  box-sizing:border-box;
+}
+
+body.idg-theme .idg-office-role {
+  max-inline-size:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+
+body.idg-theme .idg-welcome-role.idg-office-role {
+  appearance:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:4px;
+  min-inline-size:44px;
+  min-block-size:44px;
+  padding:8px 6px;
+  border:1px solid transparent;
+  border-radius:18px;
+  background:transparent;
+  color:var(--idg-ink);
+  font:inherit;
+  text-align:center;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+body.idg-theme .idg-office-role:focus-visible {
+  outline:3px solid var(--idg-focus);
+  outline-offset:3px;
+}
+
+body.idg-theme .idg-office-role .idg-avatar-wrap { display:block; inline-size:100%; min-inline-size:0; }
+body.idg-theme .idg-office-role :is(.idg-role-name,.idg-role-label,.idg-role-status) { max-inline-size:100%; white-space:normal; overflow-wrap:anywhere; }
+body.idg-theme .idg-office-role .idg-role-status { min-block-size:39px; font-size:13px; line-height:1.5; }
+
+/* Both surfaces stay in normal document flow. Greeting text replaces text,
+   never an input, report, saved status, or the original selected-helper guide. */
+body.idg-theme .idg-office-bubble {
+  position:static;
+  display:grid;
+  align-content:start;
+  gap:4px;
+  inline-size:100%;
+  max-inline-size:100%;
+  min-block-size:88px;
+  padding:12px;
+  margin-block:12px;
+  border:1px solid var(--idg-line);
+  border-radius:var(--idg-radius);
+  background:var(--idg-card);
+  color:var(--idg-ink);
+  font-size:14px;
+  line-height:1.5;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+
+body.idg-theme .idg-office-script-label {
+  margin:0;
+  color:var(--idg-muted);
+  font-size:13px;
+  line-height:1.5;
+  font-weight:600;
+  letter-spacing:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+
+body.idg-theme .idg-office-bubble-text { margin:0; min-block-size:42px; }
+
+/* Retain the complete meeting block while inactive. It cannot overlap the
+   decision column, and visual-only participants are never source evidence. */
+body.idg-theme .idg-office-meeting {
+  position:static;
+  display:grid;
+  align-content:start;
+  gap:8px;
+  inline-size:100%;
+  max-inline-size:100%;
+  min-block-size:248px;
+  padding:12px;
+  margin-block:12px 0;
+  border:1px solid var(--idg-line);
+  border-radius:var(--idg-radius);
+  background:#FFFFFF70;
+  color:var(--idg-ink);
+  overflow-wrap:anywhere;
+}
+
+body.idg-theme .idg-office-meeting-stage {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);
+  grid-template-areas:'from packet to' 'table table table';
+  align-items:center;
+  gap:4px 8px;
+  min-inline-size:0;
+  min-block-size:82px;
+}
+
+body.idg-theme .idg-office-colleague {
+  display:grid;
+  justify-items:center;
+  grid-template-rows:56px auto;
+  gap:2px;
+  min-inline-size:0;
+  color:var(--idg-muted);
+  font-size:13px;
+  line-height:1.5;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+
+body.idg-theme [data-office-person='from'] { grid-area:from; }
+body.idg-theme [data-office-person='to'] { grid-area:to; }
+body.idg-theme .idg-office-colleague-portrait { display:grid; place-items:center; inline-size:72px; max-inline-size:100%; block-size:56px; }
+body.idg-theme .idg-office-colleague-portrait .idg-avatar { display:block; inline-size:100%; max-block-size:56px; block-size:auto; aspect-ratio:240 / 188; }
+body.idg-theme .idg-office-colleague-symbol { display:grid; place-items:center; inline-size:42px; block-size:42px; border:1px solid var(--idg-line); border-radius:50%; background:var(--idg-stage); color:var(--idg-ink); font-size:16px; font-weight:700; }
+body.idg-theme .idg-office-packet { grid-area:packet; display:block; inline-size:30px; block-size:24px; border:1px solid var(--idg-accent); border-radius:4px; background:var(--idg-card); color:var(--idg-accent); text-align:center; font-size:16px; line-height:22px; }
+body.idg-theme .idg-office-table { grid-area:table; display:block; inline-size:100%; block-size:8px; margin-block-start:2px; border:1px solid var(--idg-line); border-radius:8px; background:var(--idg-stage); }
+
+body.idg-theme .idg-office-dialogue {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:0 6px;
+  min-inline-size:0;
+  min-block-size:42px;
+  margin:0;
+  font-size:14px;
+  line-height:1.5;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+
+body.idg-theme .idg-office-dialogue [data-office-line] { min-inline-size:0; }
+body.idg-theme .idg-office-meeting-sources { display:flex; flex-wrap:wrap; align-items:flex-start; gap:8px; min-inline-size:0; min-block-size:44px; }
+body.idg-theme .idg-office-meeting-sources :is(button,a) { display:inline-flex; align-items:center; min-inline-size:44px; min-block-size:44px; max-inline-size:100%; padding:8px 10px; border:1px solid var(--idg-line); border-radius:12px; color:var(--idg-accent); font-size:13px; line-height:1.5; text-align:left; white-space:normal; overflow-wrap:anywhere; touch-action:manipulation; }
+body.idg-theme .idg-office-meeting[data-office-active='false'] .idg-office-meeting-stage { visibility:hidden; }
+
+@media (max-width:600px) {
+  body.idg-theme .idg-office-bubble { padding:10px; }
+  body.idg-theme .idg-office-meeting { padding:10px; }
+  body.idg-theme .idg-office-meeting-stage { grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr); gap:4px 6px; }
+}
+
+/* 320/390 are checked by root in the real browser; these declarations only
+   guarantee that the new scene contributes no hard desktop-width minimum. */
+@media (max-width:390px) {
+  body.idg-theme .idg-office-colleague-portrait { inline-size:64px; }
+  body.idg-theme .idg-office-dialogue { gap:0 4px; }
+}
+
+@media (min-width:1280px) {
+  body.idg-theme .idg-office-meeting { margin-block-end:0; }
+}
+
+/* This sheet adds no motion. OS reduce remains compatible with stable text
+   and geometry; Penny's motion sheet owns the actual static action variant. */
+@media (prefers-reduced-motion:reduce) {
+  body.idg-theme :is(.idg-office-bubble,.idg-office-meeting) { scroll-behavior:auto; }
+}

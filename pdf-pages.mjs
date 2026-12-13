@@ -52,13 +52,23 @@ function graphics(list,ops,viewport){
  }
  return{paint,hasImages,maxImageFraction,imageCoverage:Math.min(1,unionArea(regions)/area),unknownImage,unknownContent};
 }
+async function pageTextContent(page){
+ // Safari may expose getReader without ReadableStream async iteration.
+ // Preserve PDF.js' XFA path and older page adapters without stream support.
+ if(page.isPureXfa||typeof page.streamTextContent!=='function')return page.getTextContent();
+ const reader=page.streamTextContent().getReader(),content={items:[],styles:Object.create(null),lang:null};
+ try{
+  for(;;){const {done,value}=await reader.read();if(done)break;content.lang??=value.lang;Object.assign(content.styles,value.styles);content.items.push(...value.items);}
+  return content;
+ }finally{reader.releaseLock();}
+}
 export async function inspectPDFPages(pdf,{ops}={}){
  if(!ops||!Number.isInteger(pdf?.numPages)||pdf.numPages<1||pdf.numPages>100)throw Error('Use a PDF of 1–100 pages.');
  const pages=[];
  for(let number=1;number<=pdf.numPages;number++){
   const page=await pdf.getPage(number);
   try{
-   const content=await page.getTextContent(),viewport=page.getViewport({scale:1}),list=await page.getOperatorList(),annotations=await page.getAnnotations({intent:'display'});
+   const content=await pageTextContent(page),viewport=page.getViewport({scale:1}),list=await page.getOperatorList(),annotations=await page.getAnnotations({intent:'display'});
    const text=content.items.map(item=>`${item.str??''}${item.hasEOL?'\n':' '}`).join('').trim(),area=viewport.width*viewport.height;
    if(!Number.isFinite(area)||area<=0)throw Error('This PDF page has invalid dimensions. No file has been uploaded.');
    const visual=graphics(list,ops,viewport),transform=viewport.transform??identity;

@@ -1,0 +1,138 @@
+/* The team performs here; all spoken words live in the conversation. */
+body.idg-theme .idg-actor-slot {padding:0;--idg-speech-baseline:0px;}
+body.idg-theme .idg-near-cloud {display:none;}
+body.idg-theme #idg-guide {display:none;}
+body.idg-theme .idg-team-stage {padding:14px 18px 10px;}
+body.idg-theme .idg-team-heading {min-height:44px;}
+body.idg-theme #idg-team-heading {font-size:23px;letter-spacing:-.6px;}
+body.idg-theme .idg-team-heading .idg-eyebrow {font-size:9px;letter-spacing:1.35px;color:#7381A0;}
+body.idg-theme #team-menu-button {background:transparent;color:#7583A0;}
+body.idg-theme .idg-decision-layout {grid-template-columns:minmax(300px,.92fr) minmax(0,1.12fr);gap:18px;}
+body.idg-theme #idg-team {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin:8px 0;align-content:center;}
+body.idg-theme #idg-team .idg-actor-slot {min-height:0;align-content:center;}
+body.idg-theme #idg-team .idg-role {position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto auto;align-content:center;min-height:0;padding:8px 4px;border:1px solid transparent;border-radius:20px;background:transparent;outline:none;box-shadow:none;}
+body.idg-theme #idg-team .idg-role:hover {background:#FFFFFF5C;}
+body.idg-theme #idg-team .idg-role[aria-pressed='true'] {background:#FFFFFFA8;border-color:#A7B6DC;box-shadow:0 3px 16px #546B9B0A;}
+body.idg-theme #idg-team .idg-role:focus-visible {outline:3px solid var(--idg-focus);outline-offset:2px;}
+body.idg-theme #idg-team .idg-avatar-wrap {width:100%;height:clamp(128px,18vh,184px);min-height:0;max-height:184px;align-self:center;}
+body.idg-theme #idg-team .idg-role-name {font-size:15px;line-height:1.35;margin-top:3px;text-align:center;}
+body.idg-theme #idg-team .idg-role-label {font-size:11px;line-height:1.4;margin-top:2px;text-align:center;color:#74809A;}
+body.idg-theme:not([data-keyboard='true']) .idg-team-stage #idg-team .idg-role-status,
+body.idg-theme #idg-team .idg-role-status {display:none;}
+body.idg-theme .team-gesture-hint {flex:none;margin:2px 0 5px;text-align:center;color:#7583A0;font-size:10px;line-height:1.4;}
+body.idg-theme .team-gesture-hint[hidden] {display:none;}
+body.idg-theme .team-insights {flex:none;border-top:1px solid #BBC9E342;margin-top:auto;padding-top:2px;}
+body.idg-theme .team-insights > summary {display:flex;align-items:center;gap:8px;min-height:44px;list-style:none;cursor:pointer;color:#687794;font-size:12px;}
+body.idg-theme .team-insights > summary::-webkit-details-marker {display:none;}
+body.idg-theme .team-insights > summary::before {content:'›';font-size:20px;line-height:1;transform:rotate(0);}
+body.idg-theme .team-insights[open] > summary::before {transform:rotate(90deg);}
+body.idg-theme .team-insights > summary span {margin-left:auto;font-size:10px;color:#8490A8;}
+body.idg-theme .team-insights .metric-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 6px;}
+body.idg-theme #decision-page .team-insights .metric-panel {height:66px;padding:7px 10px;background:#FFFFFF68;border:1px solid #D7E0F0;border-radius:13px;}
+body.idg-theme #decision-page .team-insights .metric-panel h2 {font-size:10px;color:#7885A0;}
+body.idg-theme #decision-page .team-insights .metric-value {font-size:26px;left:10px;bottom:7px;}
+body.idg-theme #decision-page .team-insights :is(.status-pill,.metric-details-button) {font-size:10px;padding:21px 7px 6px 46px;}
+body.idg-theme .property-context {min-height:45px;}
+body.idg-theme #current-address {font-size:16px;color:#5D6B85;}
+body.idg-theme .property-actions {gap:10px;}
+body.idg-theme .price-context {color:#8490A8;}
+body.idg-theme .price-context strong {font-size:12px;color:#7885A0;}
+body.idg-theme #view-review {background:transparent;border-color:transparent;color:#7C89A2;font-size:12px;padding:7px 6px;}
+body.idg-theme #review-status {font-size:9px;color:#939DB0;}
+body.idg-theme .review-control {min-width:92px;}
+body.idg-theme .conversation-panel {border-color:#CED8EB;box-shadow:0 8px 30px #5E739308;}
+body.idg-theme .chat-header {padding:20px 22px 9px;}
+body.idg-theme .chat-header h2 {font-size:23px;letter-spacing:-.65px;line-height:1.25;}
+body.idg-theme .conversation-live {font-size:10px;max-width:38%;color:#8994A8;}
+body.idg-theme #idg-chat-guidance.conversation-recipient {padding:0 18px 7px;gap:5px;}
+body.idg-theme .conversation-recipient label {font-size:11px;color:#8B96AA;}
+body.idg-theme .conversation-recipient select {min-height:36px;padding:5px 25px 5px 5px;max-width:225px;border-color:transparent;background-color:transparent;color:#75829A;font-size:12px;}
+body.idg-theme #chat-evidence {font-size:10px;color:#8A96AC;}
+body.idg-theme .chat-messages {padding:14px 20px 18px;gap:13px;}
+body.idg-theme .chat-message {max-width:92%;font-size:14px;line-height:1.65;}
+body.idg-theme .chat-message.team-moment {align-self:flex-start;max-width:96%;padding:9px 12px;background:#F6F8FC;border:1px solid #E8EDF7;border-radius:14px 14px 14px 4px;color:#58657F;font-size:13px;}
+body.idg-theme .team-moment-heading {display:flex;align-items:center;gap:12px;margin-bottom:4px;}
+body.idg-theme .team-moment-heading .idg-message-author {font-size:11px;margin:0;color:#66799C;}
+body.idg-theme .team-moment-label {font-size:9px;line-height:1.3;color:#9CA6B8;white-space:nowrap;margin-left:auto;}
+body.idg-theme .chat-message.team-moment[data-role='finance'] {border-left:2px solid #A99BCE;}
+body.idg-theme .chat-message.team-moment[data-role='market'] {border-left:2px solid #8BA9D0;}
+body.idg-theme .chat-message.team-moment[data-role='property'] {border-left:2px solid #97B7AA;}
+body.idg-theme .chat-message.team-moment[data-role='location'] {border-left:2px solid #ABA0C4;}
+body.idg-theme .chat-message.team-moment[data-role='preference'] {border-left:2px solid #D0A8BD;}
+body.idg-theme .chat-message.team-moment[data-role='verification'] {border-left:2px solid #C6B285;}
+body.idg-theme .chat-suggestions {opacity:.85;}
+body.idg-theme .chat-suggestions button {border-color:transparent;background:#F8F9FC;color:#8490A6;font-size:10px;}
+body.idg-theme .chat-form {padding:12px 14px;gap:7px;background:#FFFFFF;border-color:#EDF0F6;}
+body.idg-theme .chat-form textarea {background:#F3F6FC;border:1px solid #E7EDF8;padding:11px 12px;border-radius:13px;}
+body.idg-theme .chat-form .primary {background:#52699F;box-shadow:0 3px 9px #52699F1A;}
+body.idg-theme .chat-form .attachment-button {background:transparent;color:#8995AA;}
+body.idg-theme .idg-office-role[data-speaking='true']::after {content:'';position:absolute;top:12%;right:12%;width:25px;height:13px;border-radius:8px;background:radial-gradient(circle at 6px 6px,#657BA6 1.5px,transparent 2px),radial-gradient(circle at 12px 6px,#657BA6 1.5px,transparent 2px),radial-gradient(circle at 18px 6px,#657BA6 1.5px,transparent 2px),#FFFFFFCF;box-shadow:0 1px 5px #52699F0F;pointer-events:none;}
+body.idg-theme .welcome-team-conversation {margin-top:14px;padding:12px 14px 10px;background:#FFFFFFA8;border:1px solid #FFFFFFB0;border-radius:16px;}
+body.idg-theme .welcome-team-conversation h3 {font-size:13px;font-weight:650;margin:0 0 8px;color:#647391;}
+body.idg-theme #welcome-team-messages {display:flex;flex-direction:column;gap:7px;max-height:140px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}
+body.idg-theme #welcome-team-messages .team-moment {max-width:100%;padding:7px 10px;font-size:12px;}
+body.idg-theme .welcome-chat-hint {font-size:12px;color:#929DB0;margin:0;}
+body.idg-theme .idg-entry-stage .idg-actor-slot {padding:0;}
+@media(min-width:1024px) {
+  body.idg-theme .idg-team-stage #idg-team {flex:1;grid-template-rows:repeat(2,minmax(0,1fr));overflow-y:auto;}
+  body.idg-theme .idg-team-stage #idg-team .idg-office-role {min-height:140px;}
+}
+@media(max-width:1023px) {
+  body.idg-theme #decision-page {gap:4px;}
+  body.idg-theme .property-context {min-height:37px;gap:8px;padding-inline:4px;flex-wrap:nowrap;}
+  body.idg-theme .property-identity {flex:1 1 0;}
+  body.idg-theme #current-address {font-size:12px;}
+  body.idg-theme .property-actions {width:auto;gap:5px;flex:none;}
+  body.idg-theme .price-context strong {font-size:10px;}
+  body.idg-theme .price-context > span {display:none;}
+  body.idg-theme .review-control {min-width:0;display:block;}
+  body.idg-theme #review-status {display:none;}
+  body.idg-theme #view-review {min-width:44px;padding:6px;font-size:10px;}
+  body.idg-theme .idg-team-stage {padding:4px 9px 2px;}
+  body.idg-theme .idg-team-heading {height:35px;min-height:35px;}
+  body.idg-theme #idg-team-heading {font-size:17px;}
+  body.idg-theme #idg-team {flex:none;gap:0 5px;margin:0 0 3px;grid-template-rows:repeat(2,auto);}
+  body.idg-theme #idg-team .idg-role {padding:2px 3px 4px;border-radius:14px;grid-template-rows:auto auto auto;}
+  body.idg-theme #idg-team .idg-avatar-wrap {width:100%;height:clamp(65px,9vh,90px);max-height:90px;min-height:0;}
+  body.idg-theme #idg-team .idg-role-name {font-size:11px;line-height:1.2;margin-top:0;}
+  body.idg-theme #idg-team .idg-role-label {font-size:9px;line-height:1.25;margin-top:1px;}
+  body.idg-theme .team-gesture-hint {font-size:9px;margin:1px 0;}
+  body.idg-theme .team-insights {margin-top:2px;}
+  body.idg-theme .team-insights > summary {min-height:30px;font-size:10px;}
+  body.idg-theme .team-insights > summary span {font-size:9px;}
+  body.idg-theme .team-insights .metric-grid {gap:5px;margin-bottom:4px;}
+  body.idg-theme #decision-page .team-insights .metric-panel {height:57px;padding:5px 8px;}
+  body.idg-theme #decision-page .team-insights .metric-value {font-size:23px;left:8px;bottom:5px;}
+  body.idg-theme .chat-header {padding:11px 13px 3px;}
+  body.idg-theme .chat-header h2 {font-size:18px;letter-spacing:-.4px;}
+  body.idg-theme .conversation-live {font-size:9px;max-width:32%;}
+  body.idg-theme #idg-chat-guidance.conversation-recipient {padding:0 10px 2px;}
+  body.idg-theme .conversation-recipient select {min-height:31px;font-size:11px;}
+  body.idg-theme .chat-messages {padding:9px 11px 12px;gap:9px;}
+  body.idg-theme .chat-message {font-size:13px;}
+  body.idg-theme .chat-message.team-moment {font-size:12px;padding:8px 10px;}
+  body.idg-theme .chat-form {padding:7px 8px;gap:3px;}
+  body.idg-theme .chat-form textarea {padding:10px;font-size:16px;}
+  body.idg-theme .chat-suggestions {padding-bottom:4px;}
+  body.idg-theme .chat-suggestions button {font-size:9px;}
+  body.idg-theme .welcome-team-conversation {margin-top:10px;padding:10px;}
+  body.idg-theme #welcome-team-messages {max-height:100px;}
+  body.idg-theme[data-workspace-size='compact'] #idg-team .idg-avatar-wrap {height:clamp(54px,9vh,72px);}
+  body.idg-theme[data-page='decision'][data-keyboard='true'] .idg-team-stage {padding:2px 5px;}
+  body.idg-theme[data-page='decision'][data-keyboard='true'] :is(.team-insights,.team-gesture-hint) {display:none;}
+  body.idg-theme[data-page='decision'][data-keyboard='true'] #idg-team .idg-role {display:flex;align-items:center;justify-content:center;gap:3px;min-height:44px;padding:1px;}
+  body.idg-theme[data-page='decision'][data-keyboard='true'] #idg-team .idg-avatar-wrap {width:48px;height:48px;max-height:48px;flex:none;}
+  body.idg-theme[data-page='decision'][data-keyboard='true'] #idg-team .idg-role-name {font-size:9px;}
+  body.idg-theme[data-page='decision'][data-keyboard='true'] #idg-team .idg-role-label {display:none;}
+  body.idg-theme[data-page='decision'][data-keyboard='true'] .chat-header {padding:5px 10px 2px;}
+  body.idg-theme[data-page='decision'][data-keyboard='true'] .chat-header h2 {font-size:15px;}
+  body.idg-theme[data-page='decision'][data-keyboard='true'] #idg-chat-guidance.conversation-recipient {padding:0 8px;}
+  body.idg-theme[data-page='decision'][data-keyboard='true'] .conversation-recipient select {min-height:30px;}
+  body.idg-theme[data-team-columns='6'] #idg-team {grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto;}
+  body.idg-theme[data-page='decision'][data-keyboard='true'][data-team-columns='6'] #idg-team .idg-role {flex-direction:column;gap:0;}
+  body.idg-theme[data-page='decision'][data-keyboard='true'][data-team-columns='6'] #idg-team .idg-avatar-wrap {width:36px;height:36px;}
+}
+@media(prefers-reduced-motion:no-preference) {
+  body.idg-theme .idg-office-role[data-speaking='true']::after {animation:team-speaking 1.1s ease-in-out infinite;}
+}
+@keyframes team-speaking {0%,100%{opacity:.65;transform:translateY(0);}50%{opacity:1;transform:translateY(-2px);}}

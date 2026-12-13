@@ -1,0 +1,56 @@
+/* Secondary depth uses native disclosures inside the existing modal scroller. */
+body.idg-theme :is(#detail-content,#about-dialog) .report-disclosure {
+  min-width:0;
+  margin:12px 0 0;
+  border-top:1px solid #DDE3F0;
+}
+body.idg-theme :is(#detail-content,#about-dialog) .report-disclosure > summary {
+  min-height:48px;
+  padding:13px 4px;
+  color:var(--idg-ink);
+  font-size:15px;
+  font-weight:650;
+  line-height:1.45;
+  cursor:pointer;
+  overflow-wrap:anywhere;
+}
+body.idg-theme :is(#detail-content,#about-dialog) .report-disclosure > summary::marker {color:var(--idg-accent);}
+body.idg-theme :is(#detail-content,#about-dialog) .report-disclosure > summary:focus-visible {
+  outline:3px solid var(--idg-focus);
+  outline-offset:2px;
+  border-radius:6px;
+}
+body.idg-theme .report-disclosure-body {min-width:0;padding:0 4px 14px;}
+body.idg-theme #detail-content .report-disclosure-body > :first-child {margin-top:0;}
+body.idg-theme #detail-content .report-disclosure .report-disclosure > summary {font-size:14px;font-weight:550;}
+body.idg-theme #detail-content .report-lead {font-size:16px;line-height:1.65;color:var(--idg-ink);}
+body.idg-theme #detail-content .report-attention {margin:20px 0;padding:1px 0 1px 14px;border-left:3px solid #C7A576;}
+body.idg-theme #detail-content .report-attention > h3:first-child {margin-top:10px;}
+body.idg-theme #detail-content :is(p,li) {line-height:1.65;}
+body.idg-theme #detail-content .source-status {font-size:13px;line-height:1.55;}
+body.idg-theme #detail-content .report-progress {display:inline-block;margin:4px 12px 4px 0;font-size:12px;}
+body.idg-theme #detail-content .report-actions {display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 14px;}
+body.idg-theme #detail-content .report-actions .text-button {min-height:44px;}
+body.idg-theme #detail-content .detail-stats {margin:14px 0 18px;}
+body.idg-theme #detail-content .detail-stat strong {font-size:20px;}
+body.idg-theme #detail-content .requirement-list {padding-left:20px;margin:10px 0;}
+body.idg-theme #detail-content :is(blockquote,.source-item blockquote) {
+  margin:10px 0;
+  padding:0 0 0 12px;
+  border-left:2px solid #DFE5F1;
+  max-height:none;
+  overflow:visible;
+  color:var(--idg-muted);
+  font-size:14px;
+  line-height:1.65;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+body.idg-theme #detail-content .source-item > h4 {font-size:15px;line-height:1.45;}
+body.idg-theme #detail-content .source-item .report-disclosure {margin-top:4px;}
+body.idg-theme #detail-content .report-findings {margin:16px 0;}
+@media(max-width:640px){
+  body.idg-theme :is(#detail-content,#about-dialog) .report-disclosure > summary {padding-block:12px;}
+  body.idg-theme #detail-content .report-lead {font-size:15px;}
+  body.idg-theme #detail-content .report-attention {padding-left:10px;}
+}

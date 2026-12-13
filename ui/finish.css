@@ -1,0 +1,108 @@
+/* Product finish; the existing form/dialog handlers keep their DOM IDs. */
+body.idg-theme { --ink:var(--idg-ink); --muted:var(--idg-muted); --blue:var(--idg-accent); --line:var(--idg-line); --paper:var(--idg-page); color:var(--idg-ink); background:var(--idg-page); }
+body.idg-theme .site-header { height:76px; border-bottom:1px solid #DDE1F1; background:var(--idg-page); }
+body.idg-theme .wordmark { font-weight:700; font-size:21px; letter-spacing:-.8px; }
+body.idg-theme .wordmark::before { content:'⌂'; display:inline-grid; place-items:center; background:var(--idg-accent); color:white; width:34px; height:34px; border-radius:11px; margin-right:10px; font-size:25px; vertical-align:middle; }
+body.idg-theme .demo-pill { border-color:var(--idg-line); color:var(--idg-ink); background:var(--idg-card); padding-inline:22px; }
+body.idg-theme .entry-page { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(36px,7vw,110px); padding:56px 5.25% 70px; min-height:calc(100dvh - 76px); max-width:1440px; margin:auto; }
+body.idg-theme .entry-content { max-width:520px; }
+body.idg-theme .eyebrow,.idg-eyebrow { color:var(--idg-muted); font-size:11px; letter-spacing:1.7px; font-weight:700; margin:0 0 16px; }
+body.idg-theme .entry-content h1 { color:var(--idg-ink); font-size:clamp(46px,4.9vw,70px); font-weight:650; }
+body.idg-theme .entry-subtitle { color:var(--idg-muted); max-width:400px; font-size:18px; margin-bottom:32px; }
+body.idg-theme :is(.field>input,.currency-field,.address-popover,.problem-text,.chat-form textarea) { border-color:var(--idg-line); border-radius:15px; color:var(--idg-ink); }
+body.idg-theme :is(.input-hint,.demo-note,.conversation-caption,.conversation-placeholder,.source-status,.source-item .source-status,.chat-header p,.field label,.currency-field>span,.price-context,.breakdown-caption,.coverage-caption,.chat-welcome,.detail-dialog p) { color:var(--idg-muted); }
+body.idg-theme .entry-cta { background:var(--idg-accent); border-radius:15px; min-height:64px; font-size:18px; }
+body.idg-theme .primary:hover:not(:disabled) { background:#344689; }
+.idg-welcome-stage { padding:32px; border-radius:32px; background:var(--idg-stage); width:100%; max-width:620px; }
+.idg-welcome-stage h2 { font-size:clamp(27px,3.1vw,42px); line-height:1.15; font-weight:650; letter-spacing:-1.3px; margin:0 0 16px; }
+.idg-welcome-stage>p:not(.idg-eyebrow) { color:var(--idg-muted); max-width:380px; }
+.idg-welcome-team { text-align:center; }
+.idg-welcome-role strong { font-size:14px; font-weight:600; }
+body.idg-theme .idg-entry-stage { gap:20px 10px; margin:30px 0; }
+body.idg-theme .idg-entry-stage .idg-avatar { max-height:130px; }
+body.idg-theme .property-context { padding:30px 0 24px; align-items:center; }
+body.idg-theme #current-address { color:var(--idg-ink); font-size:clamp(22px,2.5vw,32px); font-weight:650; line-height:1.25; letter-spacing:-.8px; }
+body.idg-theme .price-context { flex-wrap:wrap; justify-content:flex-end; gap:6px 10px; }
+body.idg-theme .price-context strong { background:var(--idg-card); padding:10px 14px; border:1px solid var(--idg-line); border-radius:13px; }
+body.idg-theme .metric-panel { background:var(--idg-card); border:1px solid #D6DCEE; box-shadow:0 3px 0 #20294204; }
+body.idg-theme .support-panel { background:var(--idg-card); }
+body.idg-theme .metric-value { font-weight:600; color:var(--idg-ink); }
+body.idg-theme .metric-heading { gap:8px; min-height:76px; align-content:flex-start; align-items:flex-start; }
+body.idg-theme .status-pill { background:var(--idg-stage); color:var(--idg-ink); border-radius:9px; padding:8px 10px; }
+body.idg-theme .status-pill.is-paused { background:#F6EAD9; color:var(--idg-attention); }
+body.idg-theme .idg-metric-note { font-size:13px; line-height:1.5; color:var(--idg-muted); margin:0 0 20px; }
+body.idg-theme :is(.overall-track span,.mini-track span,.share-track span:first-child) { background:var(--idg-accent); }
+body.idg-theme .area-row { border-bottom:1px solid #E0E4F0; border-radius:0; }
+body.idg-theme .area-row:hover { background:var(--idg-page); }
+body.idg-theme .listing-status[data-state='for_sale']::before { background:var(--idg-accent); }
+body.idg-theme .conversation-entry { border-color:var(--idg-line); padding:6px 10px; }
+body.idg-theme .conversation-caption { line-height:1.5; }
+body.idg-theme .idg-team-stage { border-radius:28px; padding:24px; margin-bottom:16px; }
+body.idg-theme .idg-team-heading { align-items:flex-start; gap:12px; }
+body.idg-theme .idg-team-heading h2 { font-size:26px; line-height:1.2; letter-spacing:-.9px; font-weight:650; }
+body.idg-theme .idg-team-heading .idg-eyebrow { margin-bottom:12px; }
+body.idg-theme #idg-team-summary { color:var(--idg-muted); margin:14px 0 2px; }
+body.idg-theme .idg-role { background:transparent; border-color:transparent; padding:10px 6px; text-align:center; border-radius:18px; }
+body.idg-theme .idg-role:hover { background:#FFFFFF70; }
+body.idg-theme .idg-role[aria-pressed='true'] { outline:none; border-color:var(--idg-line); background:#FFFFFF90; }
+body.idg-theme .idg-role[aria-pressed]:focus-visible { outline:3px solid var(--idg-focus); outline-offset:3px; }
+body.idg-theme .idg-role-name { font-size:15px; font-weight:700; }
+body.idg-theme .idg-role-label { color:var(--idg-muted); min-height:39px; }
+body.idg-theme .idg-role-status { color:var(--idg-muted); margin-top:6px; }
+body.idg-theme .idg-role[data-attention='conflict'] .idg-role-status { color:var(--idg-danger); }
+body.idg-theme .idg-role[data-attention='needs-info'] .idg-role-status { color:var(--idg-attention); }
+body.idg-theme .idg-avatar { stroke:none; stroke-width:0; }
+/* Working tools already require data-execution=working + data-animate=true.
+   Character moments have their own office-motion gate and may run between tasks. */
+body.idg-theme .idg-guide { border:1px solid #D6DCEE; border-radius:24px; background:var(--idg-card); padding:24px; }
+body.idg-theme .idg-guide-title { font-size:23px; line-height:1.3; font-weight:600; letter-spacing:-.6px; margin:0 0 12px; }
+body.idg-theme .idg-trait { color:var(--idg-muted); margin:0 0 18px; }
+body.idg-theme .idg-question { font-size:17px; line-height:1.55; margin:0 0 20px; }
+body.idg-theme .idg-guide-actions { align-items:center; gap:8px 18px; }
+body.idg-theme .idg-guide-actions .primary { background:var(--idg-button); color:var(--idg-on-button); border:1px solid var(--idg-line); }
+body.idg-theme .idg-guide-actions .primary:hover { background:var(--idg-stage); }
+body.idg-theme :is(.idg-help,.idg-save-notice) { color:var(--idg-muted); margin:16px 0 0; }
+body.idg-theme .idg-save-notice { border-top:1px solid #E0E4F0; padding-top:14px; }
+.idg-test-banner { color:var(--idg-muted); font-size:13px; line-height:1.5; padding:12px 5.25%; margin:0; border-bottom:1px solid #DDE1F1; background:#EAEDFA; }
+body.idg-theme #idg-chat-guidance { border-left:3px solid var(--idg-line); padding-left:10px; color:var(--idg-ink); }
+body.idg-theme .idg-message-author { display:block; font-size:13px; font-weight:650; margin-bottom:5px; }
+@media (max-width:1279px) { body.idg-theme .idg-team-stage { margin-top:28px; } }
+@media (max-width:900px) {
+  body.idg-theme .entry-page { grid-template-columns:1fr; max-width:680px; gap:40px; }
+  body.idg-theme .entry-content { max-width:100%; }
+  body.idg-theme .idg-entry-stage .idg-avatar { max-height:130px; }
+}
+@media (max-width:640px) {
+  body.idg-theme .site-header { height:auto; min-height:68px; }
+  body.idg-theme .wordmark { font-size:17px; }
+  body.idg-theme .entry-page { padding:36px 16px 40px; }
+  .idg-welcome-stage { padding:24px 18px; border-radius:24px; }
+  body.idg-theme .price-context { justify-content:flex-start; }
+  body.idg-theme .idg-team-stage { padding:22px 12px; }
+  body.idg-theme .idg-team-heading h2 { font-size:24px; }
+  body.idg-theme .idg-guide { padding:22px 18px; }
+  body.idg-theme .idg-role .idg-avatar { max-height:115px; }
+  body.idg-theme .idg-guide-actions { align-items:stretch; flex-direction:column; }
+  body.idg-theme .idg-guide-actions .primary { width:100%; }
+  .idg-test-banner { padding-inline:16px; }
+}
+
+/* Optional semantic paint bridge for the actual legacy DOM.
+   Root may fold these rules into finish.css. No layout or SVG/action rules.
+   body.idg-theme specificity survives Atlas; no global selector or font URL. */
+body.idg-theme :is(.address-status,.property-context,.listing-status,.detail-stat,.requirement-list,.source-item blockquote,.saved-project,.icon-button) { color:var(--idg-muted); }
+body.idg-theme :is(.source-link,.text-button) { color:var(--idg-accent); }
+body.idg-theme :is(.field>input,.currency-field,.address-popover,.evidence-panel,.conversation-entry,dialog,.problem-text,.chat-form textarea) { background:var(--idg-card); border-color:var(--idg-line); }
+body.idg-theme input::placeholder,body.idg-theme textarea::placeholder { color:var(--idg-muted); opacity:1; }
+body.idg-theme :is(.primary,.send-circle) { background:var(--idg-accent); color:var(--idg-on-accent); }
+body.idg-theme .idg-guide-actions .primary { background:var(--idg-button); color:var(--idg-on-button); border-color:var(--idg-line); }
+body.idg-theme .idg-guide-actions .primary:hover:not(:disabled) { background:var(--idg-stage); color:var(--idg-on-button); }
+body.idg-theme :is(#address-options li:hover,#address-options li[aria-selected='true']) { background:var(--idg-stage); color:var(--idg-ink); }
+body.idg-theme .chat-message { background:var(--idg-page); color:var(--idg-ink); }
+body.idg-theme .chat-message.user { background:var(--idg-stage); }
+body.idg-theme .chat-suggestions button { background:var(--idg-stage); color:var(--idg-accent); border-color:var(--idg-line); }
+body.idg-theme .detail-stat { background:var(--idg-page); }
+body.idg-theme .form-error { color:var(--idg-danger); }
+body.idg-theme :is(.danger-button,.toast) { background:var(--idg-card); color:var(--idg-danger); border-color:var(--idg-danger); }
+body.idg-theme :is(.listing-status[data-state='sold'],.listing-status[data-state='withdrawn'])::before { background:var(--idg-attention); }
+body.idg-theme .idg-role[aria-pressed]:focus-visible { outline:3px solid var(--idg-focus); outline-offset:3px; }

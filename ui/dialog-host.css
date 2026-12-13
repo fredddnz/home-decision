@@ -1,0 +1,53 @@
+/* Keep the native dialog as the scroll container, with its close control in
+   view. Existing IDs, document nodes, focus handling and form values stay put. */
+body.idg-theme dialog.detail-dialog {
+  --dialog-padding:28px;
+  --dialog-safe-top:max(12px,env(safe-area-inset-top,0px));
+  --dialog-safe-bottom:max(12px,env(safe-area-inset-bottom,0px));
+  position:fixed;
+  box-sizing:border-box;
+  height:fit-content;
+  top:calc(var(--workspace-top,0px) + var(--dialog-safe-top));
+  bottom:calc(100dvh - var(--workspace-top,0px) - var(--workspace-height,100dvh) + var(--dialog-safe-bottom));
+  margin-block:auto;
+  max-height:min(90dvh,calc(var(--workspace-height,100dvh) - var(--dialog-safe-top) - var(--dialog-safe-bottom)));
+  max-width:calc(100% - max(12px,env(safe-area-inset-left,0px)) - max(12px,env(safe-area-inset-right,0px)));
+  padding:0 var(--dialog-padding) var(--dialog-padding);
+  overflow:auto;
+  overscroll-behavior:contain;
+  scroll-padding-block-start:7rem;
+}
+body.idg-theme dialog.detail-dialog > .dialog-top {
+  position:sticky;
+  top:0;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:nowrap;
+  gap:12px;
+  margin-inline:calc(-1 * var(--dialog-padding));
+  padding:16px var(--dialog-padding);
+  background:var(--idg-card,#fff);
+  box-shadow:0 1px 0 #e1e5f0;
+}
+body.idg-theme dialog.detail-dialog > .dialog-top > h2 {
+  flex:1 1 0;
+  min-width:0;
+  margin:0;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+body.idg-theme dialog.detail-dialog > .dialog-top > [data-close] {
+  align-self:flex-start;
+  flex:0 0 44px;
+  width:44px;
+  min-width:44px;
+  height:44px;
+  min-height:44px;
+}
+@media (max-width:640px) {
+  body.idg-theme dialog.detail-dialog {--dialog-padding:16px;}
+  body.idg-theme dialog.detail-dialog > .dialog-top {padding-block:12px;}
+  body.idg-theme dialog.detail-dialog > .dialog-top > h2 {font-size:22px;}
+}

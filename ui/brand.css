@@ -1,0 +1,29 @@
+/* Approved A + Inter identity. Loaded after the v7 layout styles so this
+   layer changes typography without reallocating the team or conversation. */
+body.idg-theme {font-weight:400;font-optical-sizing:auto;}
+body.idg-theme .wordmark {
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;
+  font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.01em;
+  color:var(--idg-ink);white-space:nowrap;
+}
+/* The SVG replaces the old generated house glyph at every breakpoint. */
+body.idg-theme .wordmark::before {content:none;display:none;}
+body.idg-theme .brand-mark {display:block;width:34px;height:34px;flex:none;}
+body.idg-theme .brand-name {display:block;}
+body.idg-theme :is(.entry-content h1,.idg-welcome-stage h2,#idg-team-heading,.chat-header h2,.dialog-top h2,.idg-guide-title) {
+  font-weight:600;letter-spacing:-.02em;
+}
+body.idg-theme .entry-content h1 {text-wrap:balance;}
+body.idg-theme :is(.primary,.text-button,.field label,.team-menu > button) {font-weight:500;}
+body.idg-theme :is(.idg-role-name,.idg-office-role strong,.price-context strong,.detail-stat strong) {font-weight:600;}
+body.idg-theme :is(.metric-value,.area-number,.price-context strong,.currency-field input,.detail-stat strong) {font-variant-numeric:tabular-nums;}
+body.idg-theme #decision-page .metric-value {font-weight:600;letter-spacing:-.015em;}
+/* Reserve the full three-digit value width. The longer action can wrap
+   below its heading on narrow cards without touching a 100% value. */
+body.idg-theme #decision-page :is(.status-pill,.metric-details-button) {padding-inline-start:80px;}
+
+@media(max-width:1023px) {
+  body.idg-theme .wordmark {gap:7px;font-size:19px;letter-spacing:0;}
+  body.idg-theme .brand-mark {width:28px;height:28px;}
+  body.idg-theme #decision-page :is(.status-pill,.metric-details-button) {padding-inline-start:72px;}
+}

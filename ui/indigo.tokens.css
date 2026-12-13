@@ -1,0 +1,32 @@
+/* Approved Indigo. Load after styles.css; body carries idg-theme.
+   Reuse styles.css's self-hosted Inter; no external font service.
+   Keep dark --blue for legacy white-text primary buttons.
+   Pale buttons use on-button; line is a functional edge, never body text.
+   Attention/danger require visible words; hue does not establish trust. */
+.idg-theme {
+  --idg-page: #F3F5FC;
+  --idg-ink: #202942;
+  --idg-stage: #E3E8FB;
+  --idg-accent: #4256A5;
+  --idg-button: #C0CAFA;
+  --idg-card: #FFFFFF;
+  --idg-muted: #5E667B;
+  --idg-on-button: #202942;
+  --idg-on-accent: #FFFFFF;
+  --idg-line: #7784B0;
+  --idg-focus: #4256A5;
+  --idg-danger: #A52E46;
+  --idg-attention: #805207;
+  --idg-radius: 18px;
+  --idg-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --idg-motion-quick: 160ms;
+  --idg-motion-settle: 220ms;
+  --ink: var(--idg-ink);
+  --muted: var(--idg-muted);
+  --blue: var(--idg-accent);
+  --line: var(--idg-line);
+  --paper: var(--idg-page);
+  color: var(--idg-ink);
+  background: var(--idg-page);
+  font-family: var(--idg-font);
+}

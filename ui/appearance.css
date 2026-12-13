@@ -1,0 +1,31 @@
+.avatar-account{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;justify-content:flex-end}.avatar-account-button{border:1px solid #cdd2e7;background:#fff;color:#363d77;padding:.6rem .9rem;border-radius:99px;font:inherit;cursor:pointer}.avatar-account-status{font-size:.72rem;max-width:180px;color:#646b82}.avatar-dialog{border:1px solid #d3d7e7;border-radius:24px;padding:20px;background:#f7f8fd;color:#25294b;width:min(1100px,96vw);height:min(920px,96dvh);max-height:96dvh;max-width:96vw;box-sizing:border-box;overflow:auto}.avatar-dialog::backdrop{background:rgb(28 32 68 / .55);backdrop-filter:blur(6px)}.avatar-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:16px}.avatar-dialog h2{font-size:1.25rem;margin:0}.avatar-editor-notice{font-size:.8rem;color:#626b80;margin:8px 0}.avatar-studio{border:1px solid #dde0eb;border-radius:16px;width:100%;height:calc(100% - 100px);min-height:600px;background:#fff}.avatar-role-choices{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}.avatar-login-controls{margin-top:20px}.avatar-account-message{line-height:1.65}.avatar-dialog:has(.avatar-role-choices){width:min(560px,94vw);height:auto;min-height:300px}.avatar-dialog .form-error:empty{display:none}@media(max-width:600px){.avatar-account-status{display:none}.avatar-dialog{padding:12px;border-radius:16px;width:98vw;max-width:98vw}.avatar-studio{min-height:440px;height:calc(100dvh - 145px)}.site-header{flex-wrap:wrap;gap:10px}.avatar-account-button{font-size:.8rem}.avatar-role-choices{gap:8px}.avatar-dialog h2{font-size:1.05rem}}
+@media(min-width:901px){body.idg-theme .entry-page{align-items:start;padding-top:32px}body.idg-theme .entry-content h1{font-size:clamp(44px,4.1vw,62px);margin-bottom:18px}body.idg-theme .entry-subtitle{font-size:17px;margin-bottom:24px}}
+/* Keep the buying entry and the first row of colleagues visible together. */
+body.idg-theme .idg-welcome-stage{padding:24px}
+body.idg-theme .idg-welcome-stage h2{font-size:28px;line-height:1.12;margin-bottom:8px}
+body.idg-theme .idg-welcome-stage .idg-eyebrow{margin-bottom:10px}
+body.idg-theme .idg-welcome-stage>p:not(.idg-eyebrow){font-size:14px;line-height:1.5;margin:8px 0}
+body.idg-theme .idg-entry-stage{margin:12px 0;gap:12px 8px}
+body.idg-theme #entry-fields .field{margin-bottom:16px}
+body.idg-theme #entry-fields .field>input,body.idg-theme #entry-fields .currency-field{min-height:56px}
+body.idg-theme #entry-fields .field>input{padding:12px 18px;font-size:18px}
+body.idg-theme #entry-fields .currency-field>span{padding:12px 18px;font-size:18px}
+body.idg-theme #entry-fields .currency-field input{padding:12px 16px;font-size:18px}
+body.idg-theme .entry-cta{min-height:56px}
+@media(max-width:600px){body.idg-theme .idg-welcome-stage{padding:20px 16px}body.idg-theme .idg-welcome-stage h2{font-size:26px}}
+
+/* The full source wardrobe stays in a native modal with a persistent close
+   control. Its iframe owns draft controls and releases its renderer on close. */
+body.idg-theme .avatar-editor-dialog{width:min(1120px,96vw);height:min(850px,94dvh);max-height:94dvh;overflow:hidden;border:1px solid #D5D9ED;background:#F5F6FC;padding:20px;border-radius:24px;color:#303655;box-shadow:0 24px 90px #26315C38}
+body.idg-theme .avatar-editor-dialog[open]{display:flex;flex-direction:column;gap:0}
+body.idg-theme .avatar-editor-dialog .avatar-dialog-top{flex:none;gap:16px}
+body.idg-theme .avatar-editor-dialog h2{font-size:22px;line-height:1.25;font-weight:650;letter-spacing:-.025em}
+body.idg-theme .avatar-editor-close{flex:none;min-height:44px;padding:9px 18px;border:1px solid #CCD2EB;border-radius:12px;background:#FFFFFF;color:#495682;font:inherit;font-size:14px;cursor:pointer}
+body.idg-theme .avatar-editor-close:hover{background:#E9EDF9}
+body.idg-theme .avatar-editor-close:focus-visible{outline:3px solid #748BDD;outline-offset:3px}
+body.idg-theme .avatar-editor-dialog .avatar-editor-notice{flex:none;font-size:13px;line-height:1.5;margin:8px 0 14px;color:#63708E}
+body.idg-theme .avatar-editor-status{flex:none;margin:0 0 10px;font-size:13px;line-height:1.4;color:#596687}
+body.idg-theme .avatar-editor-status[hidden]{display:none}
+body.idg-theme .avatar-editor-dialog .avatar-studio{display:block;flex:1 1 0;min-height:0;height:auto;width:100%;border:1px solid #DDE1F0;border-radius:16px;background:#FFFFFF}
+@media(max-width:600px){body.idg-theme .avatar-editor-dialog{width:98vw;max-width:98vw;height:96dvh;max-height:96dvh;padding:12px;border-radius:18px}body.idg-theme .avatar-editor-dialog h2{font-size:19px}body.idg-theme .avatar-editor-dialog .avatar-editor-notice{font-size:12px;margin:7px 0 10px}body.idg-theme .avatar-editor-close{padding:8px 12px}}
+@media(max-width:600px){body.idg-theme .avatar-editor-dialog .avatar-dialog-top{margin-bottom:10px}body.idg-theme .avatar-editor-dialog .avatar-editor-notice{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal}}

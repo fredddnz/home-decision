@@ -1,0 +1,180 @@
+/* Penny: finite local character performances. Load after finish/office-layout.
+   Common role wrapper covers entry + project; execution/animate remain business-only.
+   Scout owns faces + shared --idg-office-ease-* curves in office-rig.css;
+   root owns action selection, clocks and fresh-result gating. */
+
+body.idg-theme .idg-office-role[data-role] :is([data-part='gesture-arm'],[data-part='idle-cup']),
+body.idg-theme .idg-office-meeting .idg-office-packet {
+  opacity:0;
+  transform:none;
+  animation-name:none;
+  animation-duration:0ms;
+  animation-timing-function:var(--idg-office-ease-in-out);
+  animation-delay:0ms;
+  animation-iteration-count:1;
+  animation-direction:normal;
+  animation-fill-mode:none;
+  animation-play-state:running;
+  pointer-events:none;
+}
+
+/* Outer SVG anchors retain fixed geometry. Only these inner groups move. */
+body.idg-theme .idg-office-role[data-role] [data-part='gesture-arm'] {
+  transform-box:view-box;
+  transform-origin:0px 0px;
+}
+body.idg-theme .idg-office-role[data-role] [data-part='idle-cup'] {
+  transform-box:fill-box;
+  transform-origin:center;
+}
+
+body.idg-theme .idg-office-role[data-role][data-office-motion='true'][data-office-action='look'] [data-part='gesture-arm'] {
+  animation-name:idg-office-look;
+  animation-duration:1400ms;
+}
+body.idg-theme .idg-office-role[data-role][data-office-motion='true'][data-office-action='coffee'] [data-part='gesture-arm'] {
+  animation-name:idg-office-coffee-arm;
+  animation-duration:2000ms;
+}
+body.idg-theme .idg-office-role[data-role][data-office-motion='true'][data-office-action='coffee'] [data-part='idle-cup'] {
+  animation-name:idg-office-coffee-cup;
+  animation-duration:2000ms;
+}
+body.idg-theme .idg-office-role[data-role][data-office-motion='true'][data-office-action='doze'] [data-part='gesture-arm'] {
+  animation-name:idg-office-doze;
+  animation-duration:2000ms;
+}
+body.idg-theme .idg-office-role[data-role][data-office-motion='true'][data-office-action='wave'] [data-part='gesture-arm'] {
+  animation-name:idg-office-wave;
+  animation-duration:var(--idg-motion-quick);
+  animation-timing-function:var(--idg-office-ease-out);
+}
+body.idg-theme .idg-office-role[data-role][data-office-motion='true'][data-office-action='polish'] [data-part='gesture-arm'] {
+  animation-name:idg-office-tidy;
+  animation-duration:1600ms;
+}
+/* Penny's glasses + Vera's monocle use the same shoulder-to-frame gesture.
+   Oak's polish stays lower at the desk; no invisible glasses are invented. */
+body.idg-theme .idg-office-role[data-role='finance'][data-office-motion='true'][data-office-action='polish'] [data-part='gesture-arm'],
+body.idg-theme .idg-office-role[data-role='verification'][data-office-motion='true'][data-office-action='polish'] [data-part='gesture-arm'] {
+  animation-name:idg-office-adjust-glasses-arm;
+}
+body.idg-theme .idg-office-role[data-role][data-office-motion='true'][data-office-action='listen'] [data-part='gesture-arm'] {
+  animation-name:idg-office-listen;
+  animation-duration:1400ms;
+}
+body.idg-theme .idg-office-role[data-role][data-office-motion='true'][data-office-action='talk'] [data-part='gesture-arm'] {
+  animation-name:idg-office-talk;
+  animation-duration:2000ms;
+}
+body.idg-theme .idg-office-role[data-role][data-office-motion='true'][data-office-action='handoff'] [data-part='gesture-arm'] {
+  animation-name:idg-office-handoff-arm;
+  animation-duration:1600ms;
+}
+/* Receipt starts when the packet reaches this colleague. Move only the inner
+   canvas so its measured body anchor stays fixed for the complete landing. */
+body.idg-theme .idg-office-role[data-role][data-office-motion='true'][data-office-action='receive'] .idg-avatar-canvas {
+  animation:idg-office-receive-body 320ms var(--idg-office-ease-out) both;
+  transform-origin:50% 78%;
+}
+body.idg-theme .idg-office-role[data-role][data-office-motion='true'][data-office-action='receive'] [data-part='gesture-arm'] {
+  animation-name:idg-office-receive-arm;
+  animation-duration:320ms;
+  animation-fill-mode:both;
+}
+
+/* The table never moves. A packet is visual punctuation for a root-approved
+   fresh handoff only, not progress, cached completion, review, or transfer ack. */
+body.idg-theme .idg-office-meeting[data-office-active='true'][data-office-motion='true'][data-office-kind='handoff'] .idg-office-packet {
+  animation-name:idg-office-packet-pass;
+  animation-duration:var(--idg-motion-settle);
+  animation-timing-function:var(--idg-office-ease-out);
+}
+
+@keyframes idg-office-look {
+  0%,100% { opacity:0; transform:none; }
+  18%,72% { opacity:.8; transform:rotate(6deg); }
+  45% { opacity:.8; transform:rotate(-4deg); }
+}
+@keyframes idg-office-coffee-arm {
+  0%,100% { opacity:0; transform:none; }
+  14% { opacity:1; transform:rotate(-8deg); }
+  36%,68% { opacity:1; transform:translate(-10px,8px) rotate(-48deg); }
+  86% { opacity:1; transform:rotate(-8deg); }
+}
+@keyframes idg-office-coffee-cup {
+  0%,100% { opacity:0; transform:none; }
+  14% { opacity:1; transform:none; }
+  36%,68% { opacity:1; transform:translate(-40px,-28px) rotate(-8deg); }
+  86% { opacity:1; transform:none; }
+}
+@keyframes idg-office-doze {
+  0%,100% { opacity:0; transform:none; }
+  20%,72% { opacity:.6; transform:translateY(6px) rotate(9deg); }
+}
+@keyframes idg-office-wave {
+  0%,100% { opacity:0; transform:none; }
+  20% { opacity:1; transform:rotate(-12deg); }
+  50% { opacity:1; transform:rotate(9deg); }
+  80% { opacity:1; transform:rotate(-6deg); }
+}
+@keyframes idg-office-tidy {
+  0%,100% { opacity:0; transform:none; }
+  20%,74% { opacity:.9; transform:translate(-8px,10px) rotate(14deg); }
+  40%,60% { opacity:.9; transform:translate(-11px,7px) rotate(9deg); }
+}
+@keyframes idg-office-adjust-glasses-arm {
+  0%,100% { opacity:0; transform:none; }
+  24%,70% { opacity:1; transform:translate(-18px,-6px) rotate(-65deg); }
+  46% { opacity:1; transform:translate(-18px,-8px) rotate(-62deg); }
+}
+@keyframes idg-office-listen {
+  0%,100% { opacity:0; transform:none; }
+  22%,74% { opacity:.65; transform:rotate(-5deg); }
+}
+@keyframes idg-office-talk {
+  0%,100% { opacity:0; transform:none; }
+  18%,64% { opacity:.85; transform:rotate(-10deg); }
+  40%,82% { opacity:.85; transform:rotate(-4deg); }
+}
+@keyframes idg-office-handoff-arm {
+  0%,100% { opacity:0; transform:none; }
+  24%,72% { opacity:1; transform:translate(8px,6px) rotate(18deg); }
+}
+@keyframes idg-office-receive-body {
+  0%,100% {transform:none;}
+  42% {transform:translateY(3px) scale(.97,.95);}
+  72% {transform:translateY(-1px) scale(1.015,1.02);}
+}
+@keyframes idg-office-receive-arm {
+  0% {opacity:0;transform:none;}
+  40% {opacity:1;transform:translate(-6px,7px) rotate(-18deg);}
+  100% {opacity:1;transform:translate(-8px,9px) rotate(-23deg);}
+}
+@keyframes idg-office-packet-pass {
+  0% { opacity:0; transform:translateX(-14px); }
+  30%,70% { opacity:1; }
+  100% { opacity:0; transform:translateX(14px); }
+}
+
+/* Fail closed for either surface. Offstage/interacting/disposed states map to
+   office-motion=false in root's director; no exit duration or queued CSS work. */
+body.idg-theme .idg-office-role[data-role]:not([data-office-motion='true']) :is([data-part='gesture-arm'],[data-part='idle-cup']),
+body.idg-theme .idg-office-meeting:not([data-office-motion='true']) .idg-office-packet,
+body.idg-theme .idg-office-meeting:not([data-office-active='true']) .idg-office-packet,
+body.idg-theme [hidden] :is([data-part='gesture-arm'],[data-part='idle-cup'],.idg-office-packet),
+body.idg-theme[data-visibility='hidden'] :is([data-part='gesture-arm'],[data-part='idle-cup'],.idg-office-packet),
+body.idg-theme[data-motion='reduced'] :is([data-part='gesture-arm'],[data-part='idle-cup'],.idg-office-packet) {
+  animation:none !important;
+  transition:none !important;
+  transform:none !important;
+  opacity:0 !important;
+}
+@media (prefers-reduced-motion:reduce) {
+  body.idg-theme :is([data-part='gesture-arm'],[data-part='idle-cup'],.idg-office-packet) {
+    animation:none !important;
+    transition:none !important;
+    transform:none !important;
+    opacity:0 !important;
+  }
+}

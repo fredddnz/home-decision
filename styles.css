@@ -1,5 +1,5 @@
-@font-face { font-family: 'DM Sans'; src: url('./fonts/dm-sans.ttf') format('truetype'); font-style: normal; font-weight: 400 800; font-display: swap; }
-:root { font-family: 'DM Sans', Arial, sans-serif; color: #172033; background: #fafaf8; font-synthesis: none; --ink: #172033; --muted: #657187; --blue: #2848c5; --line: #d5dbe5; --paper: #fafaf8; }
+@font-face { font-family: 'Inter'; src: url('./fonts/inter-variable.woff2') format('woff2'); font-style: normal; font-weight: 100 900; font-display: swap; }
+:root { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; color: #172033; background: #fafaf8; font-synthesis: none; --ink: #172033; --muted: #657187; --blue: #2848c5; --line: #d5dbe5; --paper: #fafaf8; }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
 button, input, textarea { font: inherit; }
@@ -9,6 +9,10 @@ button, input, textarea { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #7893ee; outline-offset: 4px; }
 button { color: inherit; }
 [hidden] { display: none !important; }
+#entry-fields { border: 0; margin: 0; padding: 0; min-width: 0; }
+.startup-notice { max-width: 680px; margin: 24px auto; padding: 18px 24px; line-height: 1.6; border: 1px solid #d5dbe5; border-radius: 12px; }
+.startup-notice p { margin: 0 0 8px; }
+.input-hint { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 8px 0 0; }
 .site-header { height: 56px; padding: 0 5.25%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e6e8ed; }
 .wordmark { background: none; border: 0; padding: 5px 0; font-size: 19px; font-weight: 500; letter-spacing: -.65px; }
 .demo-pill { background: transparent; color: #526078; font-size: 13px; border: 1px solid #c9d0dd; border-radius: 99px; padding: 8px 20px; }
@@ -110,6 +114,7 @@ dialog::backdrop { background: #15264338; }
 .text-button { background: none; border: 0; color: #3856ba; padding: 9px 0; min-height: 42px; text-align: left; }
 .danger-button { color: #9f3141; background: #fff2f3; border: 1px solid #efd5da; border-radius: 9px; padding: 11px 16px; margin-top: 16px; }
 .saved-project { display: block; width: 100%; border: 0; border-bottom: 1px solid #e8ecf2; background: transparent; text-align: left; padding: 12px 0; color: #324765; }
+.problem-text { display: block; width: 100%; margin-top: 8px; padding: 12px; border: 1px solid #d1dbea; border-radius: 12px; color: var(--ink); line-height: 1.5; resize: vertical; min-height: 240px; }
 .chat-dialog { width: min(470px, 100%); height: calc(100dvh - 28px); max-height: none; margin: 14px 14px 14px auto; padding: 0; display: none; grid-template-rows: auto minmax(80px, 1fr) auto auto auto; }
 .chat-dialog[open] { display: grid; }
 .chat-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 25px 22px 18px; border-bottom: 1px solid #edf0f5; }
@@ -176,3 +181,42 @@ dialog::backdrop { background: #15264338; }
   .detail-dialog { padding: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+
+/* The optional pilot stays outside the home decision and does not replace its six roles. */
+.pilot-strip { margin: 8px auto 14px; max-width: 1120px; border: 1px solid #d9dfed; border-radius: 14px; background: #f8faff; color: #243451; font-size: 13px; }
+.pilot-strip > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
+.pilot-badge { display: inline-block; margin-right: 8px; padding: 3px 7px; border-radius: 6px; background: #e5eaf8; font-size: 10px; letter-spacing: .06em; }
+.pilot-strip-body { padding: 0 16px 14px; line-height: 1.6; }
+.pilot-strip-body p { margin: 0 0 10px; }
+.pilot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.pilot-actions button, .pilot-actions a { min-height: 40px; }
+.pilot-processing-inline { margin: 8px 20px 12px; font-size: 12px; line-height: 1.55; color: #53617b; overflow-wrap: anywhere; }
+.pilot-dialog { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+.pilot-dialog > p, .pilot-privacy { font-size: 13px; line-height: 1.6; }
+.pilot-dialog .pilot-processing-inline { margin: 14px 0; }
+.pilot-privacy { padding: 10px 12px; border: 1px solid #d9dfed; border-radius: 10px; }
+.pilot-privacy summary { cursor: pointer; font-weight: 600; }
+.pilot-choice { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0; font-size: 13px; line-height: 1.55; }
+.pilot-choice input { flex: 0 0 auto; margin-top: 4px; width: 17px; height: 17px; }
+.pilot-feedback-form { margin-top: 22px; }
+.pilot-feedback-form fieldset { min-width: 0; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; }
+.pilot-feedback-form legend { margin-bottom: 12px; font-size: 17px; font-weight: 650; }
+.pilot-feedback-form label { margin-top: 8px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+.pilot-feedback-form select, .pilot-feedback-form textarea { box-sizing: border-box; width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid #c9d1e3; border-radius: 9px; background: white; color: #243451; font: inherit; font-size: 14px; }
+.pilot-feedback-form button { align-self: flex-start; margin-top: 10px; }
+.pilot-feedback-form .input-hint { margin: 0 0 4px; }
+.pilot-dialog button:focus-visible, .pilot-dialog select:focus-visible, .pilot-dialog textarea:focus-visible, .pilot-strip summary:focus-visible { outline: 3px solid #526cc9; outline-offset: 3px; }
+@media (max-width: 600px) { .pilot-strip { margin: 6px 10px 10px; } .pilot-strip > summary { padding: 11px 12px; } .pilot-processing-inline { margin-left: 14px; margin-right: 14px; } .pilot-dialog { padding: 20px; } }
+
+.byok-panel { max-width: 1120px; margin: 0 auto 14px; padding: 11px 16px; border: 1px solid #d9dfed; border-radius: 12px; background: #fff; color: #243451; font-size: 13px; line-height: 1.55; }
+.byok-panel > summary { cursor: pointer; font-weight: 600; }
+.byok-panel p { margin: 10px 0; }
+.byok-panel fieldset { min-width: 0; margin: 12px 0 0; padding: 0; border: 0; }
+.byok-panel label { display: block; margin-bottom: 8px; font-weight: 600; }
+.byok-panel input[type="password"] { box-sizing: border-box; width: 100%; max-width: 480px; padding: 10px 12px; border: 1px solid #c9d1e3; border-radius: 9px; font: inherit; }
+.byok-panel .byok-agreement { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0; font-weight: 400; }
+.byok-agreement input { flex: 0 0 auto; margin-top: 5px; }
+.byok-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.byok-actions button { min-height: 40px; }
+.byok-panel :focus-visible { outline: 3px solid #526cc9; outline-offset: 3px; }
+@media (max-width: 600px) { .byok-panel { margin: 0 10px 10px; padding: 11px 12px; } }

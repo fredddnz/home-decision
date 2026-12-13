@@ -1,38 +1,47 @@
 # NZ Home Decision
 
-A checklist for Auckland home buyers to organise property evidence, consider an offer price, and see what still needs checking.
+[**Try it free in your browser**](https://nz-home-decision.zhengfucheng0506.chatgpt.site/)
 
-**[Live demo](https://nz-home-decision.zhengfucheng0506.chatgpt.site/)**
+An Auckland home buyer can check a proposed offer against a budget, track outstanding checks and get a question to ask next. No sign-in or API key is needed to try it.
 
-<a href="https://nz-home-decision.zhengfucheng0506.chatgpt.site/"><img src="docs/live-demo.jpg" width="800" alt="Home Decision start screen with the home team panel, address field and offer price field"></a>
+[![Free home buyer checklist with the six-member team and an interactive example offer](docs/live-demo.jpg)](https://nz-home-decision.zhengfucheng0506.chatgpt.site/)
 
-## Try the site
+## Try it in a minute
 
-1. Open **Your home team** to explore the six perspectives, from market comparisons to property reports.
-2. Select **Oak** for a scripted greeting from the property reports perspective.
-3. To start a property checklist, enter an Auckland address and the price you are considering, then choose **Check this home**. AI document reading is optional.
+1. Select **Start free**. Enter a nickname like “Long Bay home”, an offer of NZ$1,850,000 and an optional budget of NZ$2,000,000.
+2. Mark the building report as checked. The next question moves to the record of title. Edit the price to NZ$2,050,000 to see how the budget changes the priority.
+3. Select **Clear and start over** or choose **Save or compare homes** on the hosted site to continue with ChatGPT.
 
-## Preview source
+You can also adjust the fictional example on the home page or expand **Your home team**. Scout, Penny, Oak, Atlas, Mira and Vera offer six perspectives with scripted greetings.
 
-This repository contains the English preview frontend. The live demo links to the current release hosted on ChatGPT Sites.
+<img src="docs/guest.webp" width="280" alt="Guest checklist showing an offer one dollar above the buyer’s budget">
 
-- [PDF page inspection](pdf-pages.mjs) distinguishes readable pages, blank pages, and pages that need OCR.
-- [Property scenarios](risk-diagnostics.mjs) explain how assumptions and evidence affect condition scenarios.
-- [Financial scenarios](monte-carlo-diagnostics.mjs) show how changes in rates, ownership costs, and market references affect the result.
+## Privacy and scope
+
+The guest checklist uses only your entries and simple rules. It does not check public property records, run an AI model, value a home or provide professional advice. A reload clears the form. If you choose to sign in from the checklist, the tab can restore your address and offer for ten minutes. Review those fields before saving. Budget and checkbox choices stay out of the handoff.
+
+The hosted workspace supports two saved homes, shared buyer needs, scenarios, document extracts and follow-ups. AI document reading is optional and subject to configuration and usage limits. A personal API key may incur provider charges. The coastal image is an AI-generated illustration of a fictional home.
+
+## Run the public frontend
+
+Use Node.js 22.13 or later. No package install or secrets are required.
+
+```sh
+node preview.mjs
+```
+
+Open [the local preview](http://127.0.0.1:4179/). It serves the guest interface on loopback with anonymous account responses. Use the hosted site for sign-in, storage, comparison and provider-backed features. This repository contains public browser code and a local preview server. The hosted backend, deployment credentials and buyer data are excluded.
+
+```sh
+node --test tests/guest.test.mjs tests/offer-preview.test.mjs tests/account-recovery.test.mjs
+```
+
+## Implementation
+
+- [Guest calculations and handoff](ui/guest.mjs)
+- [Interactive example](ui/offer-preview.mjs)
+- [Buyer workspace](ui/property-workspace.mjs)
+- [PDF page inspection](pdf-pages.mjs)
+- [Property scenarios](risk-diagnostics.mjs) and [financial scenarios](monte-carlo-diagnostics.mjs)
 
 [Third-party notices](THIRD_PARTY_NOTICES.md)
-
-<details>
-<summary>Preview release notes</summary>
-
-This repository contains the English frontend preview. The Cloudflare backend keeps project records isolated by a browser capability. Existing projects do not sync across browsers or devices. Readable PDFs and text extracts are supported; scanned PDF OCR is unavailable online.
-
-Purchase support is a provisional weighted utility, not a probability of investment success or professional clearance. Evidence completeness measures collected checklist items. Open the existing metric and area details to inspect sources, assumptions and missing information.
-
-Release 0.15 adds native Bayesian structural/moisture follow-up scenarios from eligible report and firsthand viewing evidence. Existing read-only details disclose the prior, likelihood ratio, selected/excluded evidence and sensitivity. Parameters are uncalibrated engineering assumptions, not measured defect probabilities. Repeated evidence is treated as correlated; material review holds still override purchase support. The main English interface is unchanged.
-
-Release 0.16 adds native seeded Monte Carlo economic scenarios in the existing read-only support, Finance and Market details. It propagates explicitly assumed mortgage rates, recurring ownership costs and market-reference changes through the decision equations, with separate independent/adverse-linked cases, all-draw versus conditional supported statistics and denominators. These are uncalibrated scenarios, not economic forecasts or a probability of buying success. The baseline support and main English layout are unchanged.
-
-Release 0.17 preserves confirmed blank PDF pages and their original page numbers. Page inspection distinguishes native text, substantial scans and mixed documents. When a page needs OCR, the online frontend stops before uploading the original file or accepting partial evidence; the backend also rejects binary PDFs. Small embedded images carry an extraction limitation. Scanned OCR remains unavailable online. The main English layout and 0.16 decision equations are unchanged.
-
-</details>

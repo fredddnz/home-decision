@@ -1,0 +1,62 @@
+/* Scout: original face only. Penny owns gesture-arm / idle-cup / tools / scene.
+   Load after role-avatar.css and finish.css; both entry and project use
+   .idg-office-role[data-role]. Static by default, no timers, finite expressions. */
+.idg-theme {
+  --idg-office-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --idg-office-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+.idg-theme .idg-avatar .idg-office-face :is(.idg-office-pupil,.idg-office-lid,.idg-office-brow,.idg-office-mouth,.idg-office-glasses) {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: none;
+  transition: none;
+}
+.idg-theme .idg-avatar .idg-office-pupil { transform: none; }
+.idg-theme .idg-avatar .idg-office-lid { transform: translateY(-23px); }
+.idg-theme .idg-avatar .idg-office-mouth-rest { opacity: 1; }
+.idg-theme .idg-avatar :is(.idg-office-mouth-speech,.idg-office-mouth-doze) { opacity: 0; }
+
+/* Native OS preference is checked in CSS as well as by root/director.
+   Every expressive override requires an explicit independent motion=true. */
+@media (prefers-reduced-motion: no-preference) {
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"] .idg-avatar .idg-office-face :is(.idg-office-pupil,.idg-office-brow,.idg-office-glasses) {
+    transition: transform var(--idg-motion-quick,160ms) var(--idg-office-ease-out);
+  }
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"][data-gaze="left"] .idg-avatar .idg-office-pupil { transform: translateX(-2.3px); }
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"][data-gaze="right"] .idg-avatar .idg-office-pupil { transform: translateX(2.3px); }
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"][data-office-action="look"] .idg-avatar .idg-office-brow { transform: translateY(-1.2px); }
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"][data-office-action="wave"] .idg-avatar .idg-office-brow { transform: translateY(-1.7px); }
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"][data-office-action="listen"] .idg-avatar [data-part="brow-left"] { transform: translateY(-1.2px) rotate(-4deg); }
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"][data-office-action="polish"] .idg-avatar .idg-office-glasses:not([data-eyewear="none"]) { transform: translateY(-1.8px) rotate(-3deg); }
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"]:is([data-office-action="look"],[data-office-action="listen"],[data-office-action="coffee"],[data-office-action="polish"]) .idg-avatar .idg-office-lid {
+    animation: idg-office-blink var(--idg-motion-quick,160ms) var(--idg-office-ease-in-out) 1;
+  }
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"][data-office-action="doze"] .idg-avatar .idg-office-lid { transform: translateY(0); }
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"][data-office-action="doze"] .idg-avatar .idg-office-brow { transform: translateY(1.3px); }
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"][data-office-action="doze"] .idg-avatar .idg-office-mouth-rest { opacity: 0; }
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"][data-office-action="doze"] .idg-avatar .idg-office-mouth-doze { opacity: 1; }
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"][data-speaking="true"] .idg-avatar .idg-office-mouth-rest { opacity: 0; }
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"][data-speaking="true"] .idg-avatar .idg-office-mouth-speech { opacity: 1; }
+  .idg-theme:not([data-motion="reduced"]):not([data-visibility="hidden"]) .idg-office-role[data-role][data-office-motion="true"][data-speaking="true"] .idg-avatar .idg-office-mouth {
+    animation: idg-office-syllable var(--idg-motion-settle,220ms) var(--idg-office-ease-in-out) 3;
+  }
+}
+@keyframes idg-office-blink {
+  0%,100% { transform: translateY(-23px); }
+  45%,55% { transform: translateY(0); }
+}
+@keyframes idg-office-syllable {
+  0%,100% { transform: scaleY(.84); }
+  50% { transform: scaleY(1); }
+}
+/* No expression work remains active on false/unset, hidden/reduced or offstage.
+   Root sets office-motion=false when offstage; unrelated business tools survive. */
+.idg-theme .idg-office-role:not([data-office-motion="true"]) .idg-avatar .idg-office-face *,
+.idg-theme[data-motion="reduced"] .idg-avatar .idg-office-face *,
+.idg-theme[data-visibility="hidden"] .idg-avatar .idg-office-face * {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .idg-theme .idg-avatar .idg-office-face * { animation: none !important; transition: none !important; }
+}

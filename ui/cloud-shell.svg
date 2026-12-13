@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <radialGradient id="cream" cx=".34" cy=".15" r=".9">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".62" stop-color="#FFFCF2"/>
+      <stop offset="1" stop-color="#EEE1C9"/>
+    </radialGradient>
+    <filter id="soft" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="5" stdDeviation="2" flood-color="#B9A58B" flood-opacity=".22"/>
+      <feDropShadow dx="0" dy="10" stdDeviation="4" flood-color="#655478" flood-opacity=".09"/>
+    </filter>
+  </defs>
+  <path d="M24 70 C11 47 30 24 57 28 C63 9 92 5 111 20 C128 2 158 2 175 16 C194 2 225 7 236 24 C260 9 286 18 292 36 C321 30 343 47 337 71 C357 83 356 111 341 124 C354 145 341 170 319 173 C317 195 291 205 268 194 C249 211 221 210 204 198 C184 212 157 213 140 201 C116 213 90 205 82 192 C56 201 32 186 34 167 C12 161 5 137 19 121 C3 107 7 83 24 70 Z" fill="url(#cream)" stroke="#E4D7C1" stroke-width="1" filter="url(#soft)"/>
+  <path d="M31 69 C21 48 37 32 60 35 C68 18 92 16 110 29 C128 11 157 11 176 26 C193 12 220 16 233 33 C255 20 280 26 287 44 C310 38 331 50 330 70" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+</svg>
