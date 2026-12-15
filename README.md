@@ -1,6 +1,6 @@
 # Home Decision
 
-**What should you check before making an offer on an Auckland home?** Enter a price, set a budget and mark the checks you have already done. The checklist updates the next question to ask the agent.
+**What should you check before making an offer on an Auckland home?** Enter a price, set a budget and mark the checks you have already done. Keep a private checklist and copy only the outstanding document requests for the listing agent.
 
 **[Try an offer without signing in](https://nz-home-decision.zhengfucheng0506.chatgpt.site/)** · [Release recovery](#release-recovery) · [Read the guest tests](tests/guest.test.mjs)
 
@@ -12,10 +12,13 @@ I directed and reviewed the AI-assisted build. I wanted buyers to try a decision
 ## Try it in a minute
 
 1. Select **Start free**. Enter a nickname like “Long Bay home”, an offer of NZ$1,850,000 and an optional budget of NZ$2,000,000.
-2. Mark the building report as checked. The next question moves to the record of title. Edit the price to NZ$2,050,000 to see how the budget changes the priority.
-3. Select **Clear and start over** or choose **Save or compare homes** on the hosted site to continue with ChatGPT.
+2. Tick **Building report**. Select **Copy questions** to copy the request for the record of title. Edit the offer to NZ$2,050,000. Your private next step changes while the message stays the same.
+3. **Download private checklist** saves a text file with the home, offer, budget if entered, checked items and next steps. Keep it private. Ask your insurer about cover separately.
+4. Select **Clear and start over** or choose **Save or compare homes** on the hosted site to continue with ChatGPT.
 
 You can also adjust the fictional example on the home page or expand **Your home team**. Scout, Penny, Oak, Atlas, Mira and Vera offer six perspectives with scripted greetings.
+
+![Private offer and insurance reminder alongside questions for the listing agent](docs/buyer-brief.webp)
 
 <img src="docs/guest.webp" width="280" alt="Guest checklist showing an offer one dollar above the buyer’s budget">
 
@@ -29,6 +32,8 @@ An address lookup worked in Node.js but failed after deployment. The hosted rele
 Those checks covered the hosted backend. This repository contains the public frontend. You can inspect how it [recovers from a failed account request](tests/account-recovery.test.mjs) and [discards expired drafts](tests/guest.test.mjs).
 
 ## Privacy and scope
+
+The copy button uses fixed questions for the report and title. It excludes the home name, offer, budget and insurance question. You choose whether to send anything. Clearing the form leaves any clipboard and file copies on your device.
 
 The guest checklist uses only your entries and simple rules. It does not check public property records, run an AI model, value a home or provide professional advice. A reload clears the form. If you choose to sign in from the checklist, the tab can restore your address and offer for ten minutes. Review those fields before saving. Budget and checkbox choices stay out of the handoff.
 
@@ -47,11 +52,12 @@ node preview.mjs
 Open [the local preview](http://127.0.0.1:4179/). It serves the guest interface on loopback with anonymous account responses. Use the hosted site for sign-in, storage, comparison and provider-backed features. This repository contains public browser code and a local preview server. The hosted backend, deployment credentials and buyer data are excluded.
 
 ```sh
-node --test tests/guest.test.mjs tests/offer-preview.test.mjs tests/account-recovery.test.mjs
+node --test tests/*.test.mjs
 ```
 
 ## Implementation
 
+- [Private checklist and agent questions](ui/buyer-brief.mjs) · [Privacy tests](tests/buyer-brief.test.mjs)
 - [Guest calculations and handoff](ui/guest.mjs)
 - [Interactive example](ui/offer-preview.mjs)
 - [Buyer workspace](ui/property-workspace.mjs)

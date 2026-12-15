@@ -2,12 +2,12 @@
 const budget = 2_000_000;
 const keys = ['report', 'title', 'cover'];
 export const prompts = {
-  price: ['Revisit the offer', 'How far would the price need to fall to stay within my NZ$2m limit?'],
-  limit: ['Check the remaining costs', 'Which one-off costs are still outside this offer price?'],
-  report: ['Ask about the building report', 'Is there a recent building report, and can I arrange my own inspection?'],
-  title: ['Check the title', 'Could you send the current record of title and any documents it refers to?'],
-  cover: ['Check insurance availability', 'Can you quote for cover on this home and confirm any exclusions in writing?'],
-  review: ['Review the answers', 'Which issues in these documents still need a professional opinion?']
+  price: ['Check your offer', 'How far would the price need to fall to stay within my limit?'],
+  limit: ['Allow for other costs', 'Which one-off costs are still outside this offer price?'],
+  report: ['Plan an inspection', 'Which areas did the inspector not cover?'],
+  title: ['Check the title', 'What should I ask my lawyer to explain?'],
+  cover: ['Ask your insurer', 'Ask your insurer for a quote and confirm exclusions.'],
+  review: ['Ask a professional', 'Ask a professional to review the documents.']
 };
 export function exampleDecision(offer, checked) {
   if (!Number.isSafeInteger(offer) || offer <= 0) throw new RangeError('Enter a whole NZ dollar amount.');
@@ -16,14 +16,19 @@ export function exampleDecision(offer, checked) {
   return {gap, step};
 }
 
+import { mountBrief } from './buyer-brief.mjs';
+
 export function mountExample(root) {
   const find = id => root.getElementById(id);
+  const brief = mountBrief(root, 'sample');
   const dialog = find('sample-dialog');
   const sliders = [find('sample-price'),find('detail-price')];
   const checks = keys.map(key => find('check-' + key));
   const money = n => 'NZ$' + Math.abs(n).toLocaleString('en-NZ');
   function update(price) {
-    const {gap,step} = exampleDecision(price,checks.map(box => box.checked));
+    const checked = checks.map(box => box.checked);
+    const {gap,step} = exampleDecision(price,checked);
+    brief.update({step, address: 'Fictional Long Bay home', price, budget, checked});
     const difference = gap === 0 ? 'At budget' : money(gap) + (gap > 0 ? ' below budget' : ' over budget');
     for (const slider of sliders) {
       slider.value = String(price);
@@ -44,6 +49,7 @@ export function mountExample(root) {
     trigger.addEventListener('click', () => dialog.showModal());
   }
   find('reset-example').addEventListener('click', () => {
+    brief.clear();
     checks.forEach(box => box.checked = false);
     update(Number(sliders[0].defaultValue));
   });

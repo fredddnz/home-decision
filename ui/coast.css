@@ -238,3 +238,244 @@ body.consumer-ui #entry .guest-status {font-size:13px;color:#fff;margin:16px 0 0
 #guest-dialog .guest-save[open] summary {background:var(--consumer-tint);color:var(--consumer-accent)}
 #guest-dialog #guest-clear {display:block;margin:6px auto 0}
 #guest-dialog :is(#guest-clear,#guest-edit) {text-decoration:underline;text-underline-offset:4px}
+
+@media (min-width: 900px) {
+  body.consumer-ui #guest-dialog:has(#guest-result:not([hidden])) {
+    max-width: 820px;
+    width: 90vw;
+  }
+
+  #guest-dialog #guest-result:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 0 28px;
+    align-items: start;
+  }
+
+  #guest-dialog #guest-result .guest-bar,
+  #guest-dialog #guest-result #guest-diff,
+  #guest-dialog #guest-result .sample-checks,
+  #guest-dialog #guest-result .sample-next {
+    grid-column: 1;
+  }
+
+  #guest-dialog #guest-result .buyer-brief {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin: 0;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #guest-dialog #guest-result > .guest-note,
+  #guest-dialog #guest-result .guest-save,
+  #guest-dialog #guest-result #guest-clear {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 899px) {
+  #guest-dialog #guest-result:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+}
+
+:is(#guest-dialog,#sample-dialog) .buyer-brief {
+  margin-top: 12px;
+  background: #fdfbf7;
+  border: 1px solid #e6e4dc;
+  border-left: 3px solid #6b705c;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: none;
+}
+
+:is(#guest-dialog,#sample-dialog) .sample-next {
+  background: #eef7f2;
+  border: 1px solid #d1e0dd;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 8px;
+}
+
+:is(#guest-dialog,#sample-dialog) .only-for-you {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #11634f;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+:is(#guest-dialog,#sample-dialog) .buyer-brief .primary-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: #11634f;
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 44px;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 8px;
+  transition: background 0.2s;
+}
+
+:is(#guest-dialog,#sample-dialog) .buyer-brief .primary-copy:hover {
+  background: #0d4a3b;
+}
+
+:is(#guest-dialog,#sample-dialog) .buyer-brief .primary-copy[hidden] {
+  display: none !important;
+}
+
+:is(#guest-dialog,#sample-dialog) .copy-status {
+  display: block;
+  font-size: 13px;
+  color: #11634f;
+  margin-top: 6px;
+  text-align: center;
+  min-height: 18px;
+}
+
+#guest-dialog .guest-save summary {
+  background: #f0f7f6 !important;
+  color: #11634f !important;
+  border: 1px solid #d1e0dd;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#guest-dialog .guest-save summary::after {
+  content: '+';
+  font-weight: bold;
+}
+
+#guest-dialog .guest-save[open] summary::after {
+  content: '−';
+}
+
+#guest-dialog .guest-save[open] summary {
+  background: #eef7f2 !important;
+}
+
+:is(#guest-dialog,#sample-dialog) h2 {
+  margin: 4px 0 14px;
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.1;
+}
+
+:is(#guest-dialog,#sample-dialog) .sample-checks {
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid #e6e4dc;
+}
+
+:is(#guest-dialog,#sample-dialog) .sample-checks label {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+:is(#guest-dialog,#sample-dialog) .guest-bar {
+  margin-bottom: 0;
+}
+
+:is(#guest-dialog,#sample-dialog) #guest-diff {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+#guest-dialog #guest-heading,
+#guest-dialog #guest-total,
+#guest-dialog #guest-diff {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+:is(#guest-dialog,#sample-dialog) button:focus-visible,
+:is(#guest-dialog,#sample-dialog) input:focus-visible,
+:is(#guest-dialog,#sample-dialog) summary:focus-visible {
+  outline: 2px solid #11634f;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#guest-dialog,#sample-dialog) * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+:is(#guest-dialog,#sample-dialog) .buyer-brief .brief-heading {
+  font-size: 16px;
+  font-weight: 600;
+  color: #132f30;
+  margin: 0 0 4px;
+}
+
+:is(#guest-dialog,#sample-dialog) .buyer-brief .brief-subheading {
+  font-size: 13px;
+  color: #666;
+  margin: 0 0 12px;
+}
+
+:is(#guest-dialog,#sample-dialog) .buyer-brief .agent-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #132f30;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+:is(#guest-dialog,#sample-dialog) .buyer-brief .brief-secondary {
+  margin-top: 0;
+  padding-top: 3px;
+  border-top: 1px solid #d1e0dd;
+}
+
+:is(#guest-dialog,#sample-dialog) .buyer-brief .secondary-download {
+  background: transparent;
+  color: #11634f;
+  border: none;
+  padding: 8px 0;
+  font-size: 13px;
+  min-height: 44px;
+  cursor: pointer;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: underline;
+}
+
+:is(#guest-dialog,#sample-dialog) .buyer-brief .secondary-download:hover {
+  color: #0d4a3b;
+}
+
+:is(#guest-dialog,#sample-dialog) .buyer-brief .secondary-download:focus-visible {
+  outline: 2px solid #11634f;
+  outline-offset: 2px;
+}
+
+:is(#guest-dialog,#sample-dialog) .buyer-brief .privacy-warning {
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+}

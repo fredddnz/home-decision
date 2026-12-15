@@ -1,4 +1,5 @@
 import { prompts } from './offer-preview.mjs';
+import { mountBrief } from './buyer-brief.mjs';
 
 const key='home-decision-transfer';
 const dollars=n=>'NZ$'+Math.abs(n).toLocaleString('en-NZ');
@@ -35,18 +36,20 @@ export function takeDraft(store,now=Date.now()) {
 
 export function mountGuest(root) {
   const find=id=>root.getElementById(id);
+  const brief = mountBrief(root, 'guest');
   const dialog=find('guest-dialog'), form=find('guest-form'), result=find('guest-result');
   const boxes=Array.from(result.querySelectorAll('input[type=checkbox]'));
   let draft=null;
   function render(){
     const {price,address,budget}=draft;
     const {gap,step}=guestSummary(price,budget,boxes.map(b=>b.checked));
+    brief.update({step, address, price, budget, checked: boxes.map(b=>b.checked)});
     find('guest-heading').textContent=address;
     find('guest-total').textContent=dollars(price);
     find('guest-diff').textContent=gap===null?'Proposed offer · No budget set':gap===0?'At your budget':dollars(gap)+(gap>0?' below your budget':' over your budget');
     find('guest-diff').classList.toggle('over',gap!==null&&gap<0);
     find('guest-step').textContent=prompts[step][0];
-    find('guest-question').textContent=step==='price'?'Would an offer of '+dollars(budget)+' or less fit the other costs I need to cover?':prompts[step][1];
+    find('guest-question').textContent=prompts[step][1];
     find('guest-count').textContent=boxes.filter(b=>b.checked).length+' / 3';
   }
   function edit(){
@@ -61,6 +64,7 @@ export function mountGuest(root) {
   find('guest-close').addEventListener('click',()=>dialog.close());
   find('guest-edit').addEventListener('click',edit);
   find('guest-clear').addEventListener('click',()=>{
+    brief.clear();
     form.reset();draft=null;result.querySelector('details').open=false;find('guest-transfer-error').textContent='';
     boxes.forEach(b=>b.checked=false);
     for(const id of ['guest-error','guest-total','guest-diff','guest-step','guest-question'])find(id).textContent='';

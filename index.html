@@ -55,7 +55,7 @@
       <div class="entry-content">
         <p class="eyebrow"><span aria-hidden="true"></span>Auckland, New Zealand</p>
         <h1>Before you<br><em>make an offer.</em></h1>
-        <p class="entry-subtitle">Compare homes, check your offer and see what to ask the agent next.</p>
+        <p class="entry-subtitle">Check your offer and get questions for the agent. Your budget stays private.</p>
         <p id="account-error" class="form-error" role="alert" hidden></p><button id="account-retry" class="text-button" type="button">Refresh account</button>
         <p id="entry-capacity" class="workspace-notice" hidden></p>
         <form id="entry-form" method="post" novalidate><fieldset id="entry-fields" disabled>
@@ -78,7 +78,7 @@
       </aside>
     </section>
     <dialog id="guest-dialog" aria-labelledby="guest-heading">
-      <div class="sample-heading"><span>Free checklist · This tab only</span><button type="button" id="guest-close" aria-label="Close checklist">×</button></div>
+      <div class="sample-heading"><span>Free checklist · No account needed</span><button type="button" id="guest-close" aria-label="Close checklist">×</button></div>
       <h2 id="guest-heading" tabindex="-1">Which home are you considering?</h2>
       <form id="guest-form" autocomplete="off" novalidate>
         <label>Address or nickname<input id="guest-address" autofocus maxlength="300" placeholder="e.g. Long Bay townhouse" required></label>
@@ -97,7 +97,27 @@
           <label><input type="checkbox">Record of title</label>
           <label><input type="checkbox">Insurance quote</label>
         </div>
-        <div class="sample-next" aria-live="polite"><strong id="guest-step"></strong><p id="guest-question"></p></div>
+        <div class="sample-next" aria-live="polite"><span class="only-for-you">Only for you</span><strong id="guest-step"></strong><p id="guest-question"></p><p id="guest-insurance-reminder" hidden>Ask your insurer separately for a quote.</p></div>
+<div class="buyer-brief">
+  <h3 class="brief-heading">Questions for the agent</h3>
+  <p class="brief-subheading">No price or personal details included</p>
+  <p id="guest-agent-text" class="agent-text" aria-live="polite"></p>
+  <div class="brief-actions">
+    <button type="button" id="guest-copy" class="primary-copy">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy questions
+    </button>
+    <span id="guest-copy-status" class="copy-status" aria-live="polite"></span>
+  </div>
+  <div class="brief-secondary">
+    <button type="button" id="guest-download" class="secondary-download">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      Download private checklist
+    </button>
+    <p class="privacy-warning">For you only · Home, prices and checked items</p>
+  </div>
+</div>
+
         <p class="guest-note">Based on your entries only. No property records have been checked.</p>
         <details class="guest-save"><summary>Save or compare homes</summary>
           <p class="guest-note">Sign in to review and save your address and offer. This tab holds those two fields for up to 10 minutes during sign-in. Your budget and ticks stay out of your account.</p>
@@ -122,7 +142,27 @@
         <label><input type="checkbox" id="check-title">Record of title</label>
         <label><input type="checkbox" id="check-cover">Insurance quote</label>
       </div>
-      <div class="sample-next" aria-live="polite"><strong id="next-title"></strong><p id="next-question"></p></div>
+      <div class="sample-next" aria-live="polite"><span class="only-for-you">Only for you</span><strong id="next-title"></strong><p id="next-question"></p><p id="sample-insurance-reminder" hidden>Ask your insurer separately for a quote.</p></div>
+<div class="buyer-brief">
+  <h3 class="brief-heading">Questions for the agent</h3>
+  <p class="brief-subheading">No price or personal details included</p>
+  <p id="sample-agent-text" class="agent-text" aria-live="polite"></p>
+  <div class="brief-actions">
+    <button type="button" id="sample-copy" class="primary-copy">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy questions
+    </button>
+    <span id="sample-copy-status" class="copy-status" aria-live="polite"></span>
+  </div>
+  <div class="brief-secondary">
+    <button type="button" id="sample-download" class="secondary-download">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      Download private checklist
+    </button>
+    <p class="privacy-warning">For you only · Home, prices and checked items</p>
+  </div>
+</div>
+
       <button type="button" id="reset-example">Reset example</button>
     </dialog>
     <section id="decision-page" class="decision-page" hidden>
